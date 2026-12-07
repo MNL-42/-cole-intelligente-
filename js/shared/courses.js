@@ -25,7 +25,7 @@ export async function list(ctx) {
     const bySubject = new Map();
     rows.forEach((c) => { const k = c.subjects?.name || 'Autres'; if (!bySubject.has(k)) bySubject.set(k, []); bySubject.get(k).push(c); });
     mount(ctx.el.querySelector('#list'), rows.length ? html`<div class="col">${[...bySubject.entries()].map(([name, cs]) => { const [i, col] = subjectIcon(name); return html`
-      <div class="card"><div class="row" style="margin-bottom:6px"><span class="icobox ${col}">${ic(i)}</span><h3 class="grow">${name}</h3><span class="muted small">${cs.length} cours</span></div>
+      <div class="card"><div class="row" style="margin-bottom:0.375rem"><span class="icobox ${col}">${ic(i)}</span><h3 class="grow">${name}</h3><span class="muted small">${cs.length} cours</span></div>
       <div class="list">${cs.map((c) => html`<a class="item" href="#/cours/${c.id}"><span class="grow"><strong>${c.title}</strong><span>${c.classes?.name || ''} · ${(c.lessons || []).length} leçon${(c.lessons || []).length > 1 ? 's' : ''}${staff ? '' : ` · ${c.profiles?.full_name || ''}`}</span></span>${staff && !c.published ? badge('Brouillon', 'warn') : ''}${ic('chevron-right')}</a>`)}</div></div>`; })}</div>`
       : empty('book-open', staff ? 'Aucun cours pour l’instant' : 'Aucun cours disponible', staff ? 'Créez votre premier cours : vos élèves le verront dès sa publication.' : 'Vos professeurs n’ont pas encore publié de cours pour votre classe.', staff && role() === 'teacher' ? html`<a class="btn primary" href="#/cours/nouveau">${ic('plus')}Créer un cours</a>` : ''));
   };
@@ -61,7 +61,7 @@ export async function detail(ctx) {
       ${canEdit && !course.published ? html`<div class="banner">${ic('eye-off')}Brouillon : vos élèves ne voient pas encore ce cours.</div>` : ''}
       ${course.description ? html`<p class="pre">${course.description}</p>` : ''}
       ${course.objectives ? html`<div><h4>Objectifs pédagogiques</h4><div class="lesson-body">${rich(course.objectives)}</div></div>` : ''}
-      ${role() === 'student' && lessons.length ? html`<div>${progress(pv, 'gold')}<p class="small muted" style="margin-top:6px">${pv}% terminé</p></div>` : ''}
+      ${role() === 'student' && lessons.length ? html`<div>${progress(pv, 'gold')}<p class="small muted" style="margin-top:0.375rem">${pv}% terminé</p></div>` : ''}
       ${canEdit ? html`<div class="row wrap"><a class="btn small" href="#/cours/${id}/modifier">${ic('pencil')}Modifier</a><a class="btn small primary" href="#/lecon/nouvelle/${id}">${ic('plus')}Ajouter une leçon</a><button class="btn small outline-danger" id="del">${ic('trash-2')}Supprimer</button></div>` : ''}
     </section>
     ${lessons.length ? [...chapters.entries()].map(([name, ls]) => html`<section class="card"><h3>${name}</h3><div class="list">${ls.map((l) => html`<a class="item" href="#/lecon/${l.id}"><span class="icobox s ${doneSet.has(l.id) ? 'c-em' : 'c-bl'}">${ic(doneSet.has(l.id) ? 'check' : 'play')}</span><span class="grow"><strong>${l.title}</strong>${l.objectives ? html`<span class="clamp2">${l.objectives}</span>` : ''}</span>${ic('chevron-right')}</a>`)}</div></section>`) : empty('layers', 'Aucune leçon pour l’instant', canEdit ? 'Ajoutez la première leçon de ce cours.' : 'Le professeur n’a pas encore ajouté de leçon.')}

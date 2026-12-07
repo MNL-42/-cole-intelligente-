@@ -17,7 +17,7 @@ export async function classes(ctx) {
   const load = async () => { const { data, error } = await db.from('classes').select('*, class_members(count)').eq('school_id', schoolId()).order('name'); if (error) throw error; return data; };
   let rows; try { rows = await load(); } catch (e) { return mount(ctx.el, html`<div class="page narrow">${empty('graduation-cap', 'Classes indisponibles', friendly(e))}</div>`); }
   if (!ctx.alive()) return;
-  const draw = () => mount(ctx.el.querySelector('#rows'), rows.length ? html`<div class="grid auto">${rows.map((c) => html`<a class="card link col" href="#/gestion/classes/${c.id}" style="gap:6px"><div class="row between"><strong>${c.name}</strong>${badge(c.level)}</div><span class="muted small">${c.section || 'Sans section'}${c.year ? ` · ${c.year}` : ''}</span><span class="small">${ic('users')} ${c.class_members?.[0]?.count ?? 0} élève${(c.class_members?.[0]?.count ?? 0) > 1 ? 's' : ''}</span></a>`)}</div>` : empty('graduation-cap', 'Aucune classe', 'Créez les classes de votre école (ex. : 6e A, 3e Scientifique, L1 Droit).'));
+  const draw = () => mount(ctx.el.querySelector('#rows'), rows.length ? html`<div class="grid auto">${rows.map((c) => html`<a class="card link col" href="#/gestion/classes/${c.id}" style="gap:0.375rem"><div class="row between"><strong>${c.name}</strong>${badge(c.level)}</div><span class="muted small">${c.section || 'Sans section'}${c.year ? ` · ${c.year}` : ''}</span><span class="small">${ic('users')} ${c.class_members?.[0]?.count ?? 0} élève${(c.class_members?.[0]?.count ?? 0) > 1 ? 's' : ''}</span></a>`)}</div>` : empty('graduation-cap', 'Aucune classe', 'Créez les classes de votre école (ex. : 6e A, 3e Scientifique, L1 Droit).'));
   mount(ctx.el, html`<div class="page narrow"><div class="section-title"><h1>Classes</h1><button class="btn primary small" id="new">${ic('plus')}Nouvelle</button></div><div id="rows"></div></div>`);
   draw();
   ctx.el.querySelector('#new').addEventListener('click', () => {
@@ -85,7 +85,7 @@ export async function subjects(ctx) {
   const form = (cur) => {
     const s = sheet(html`<h2>${cur ? 'Modifier la matière' : 'Nouvelle matière'}</h2><form class="form" id="f" novalidate>
       <div class="field"><label for="n">Nom</label><input class="input" id="n" name="name" maxlength="80" value="${cur?.name || ''}"></div>
-      <div class="grid c2"><div class="field"><label for="k">Coefficient</label><input class="input" id="k" name="coef" type="number" min="0.5" max="20" step="0.5" value="${cur?.coefficient ?? 1}"></div><div class="field"><label for="c">Couleur</label><input class="input" id="c" name="color" type="color" value="${cur?.color || '#10B981'}" style="padding:4px"></div></div>
+      <div class="grid c2"><div class="field"><label for="k">Coefficient</label><input class="input" id="k" name="coef" type="number" min="0.5" max="20" step="0.5" value="${cur?.coefficient ?? 1}"></div><div class="field"><label for="c">Couleur</label><input class="input" id="c" name="color" type="color" value="${cur?.color || '#10B981'}" style="padding:0.25rem"></div></div>
       <div class="row wrap" style="justify-content:flex-end"><button type="button" class="btn" data-close>Annuler</button><button class="btn primary" type="submit">Enregistrer</button></div></form>`);
     const f = s.el.querySelector('#f');
     f.addEventListener('submit', async (e) => { e.preventDefault(); clearErrors(f); const d = formData(f); if (!d.name) return setFieldError(f, 'name', 'Donnez un nom.');

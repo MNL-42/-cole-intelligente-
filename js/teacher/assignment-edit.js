@@ -28,7 +28,7 @@ export async function edit(ctx) {
     <div class="grid c2"><div class="field"><label for="d">À rendre avant le</label><input class="input" id="d" name="due" type="datetime-local" value="${due}" required></div>
       <div class="field"><label for="m">Note maximale</label><input class="input" id="m" name="max" type="number" min="1" max="1000" step="0.5" value="${cur?.max_score ?? 20}" required></div></div>
     <div class="field"><span class="label">Énoncé en fichier (facultatif) ${cur?.attachment_name ? html`— actuel : ${cur.attachment_name}` : ''}</span><label class="filebox">${ic('upload')}<span id="fn">Choisir un fichier</span><input type="file" name="file" accept="image/*,application/pdf,.doc,.docx"></label></div>
-    <label class="row" style="gap:10px"><input type="checkbox" name="published" ${cur?.published === false ? '' : 'checked'}> Visible par les élèves</label>
+    <label class="row" style="gap:0.625rem"><input type="checkbox" name="published" ${cur?.published === false ? '' : 'checked'}> Visible par les élèves</label>
     <div class="row wrap" style="justify-content:flex-end"><a class="btn" href="#/devoirs${id ? `/${id}` : ''}">Annuler</a><button class="btn primary" type="submit">${id ? 'Enregistrer' : 'Créer'}</button></div></form></div>`);
   const f = ctx.el.querySelector('#f');
   f.elements.file.addEventListener('change', () => { ctx.el.querySelector('#fn').textContent = f.elements.file.files[0]?.name || 'Choisir un fichier'; });

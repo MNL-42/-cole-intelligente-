@@ -33,6 +33,7 @@ const CORE = [
   'js/app.js',
   'js/auth.js',
   'js/data.js',
+  'js/display.js',
   'js/errors.js',
   'js/files.js',
   'js/home.js',

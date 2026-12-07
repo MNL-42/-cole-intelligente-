@@ -17,9 +17,9 @@
   --danger: #C62F36;
   --warn: #8A5A00;
   --info: #0B6FA6;
-  --shadow: 0 10px 30px rgba(11, 27, 45, .14);
-  --shadow-s: 0 2px 10px rgba(11, 27, 45, .09);
-  --grad-page: radial-gradient(1100px 520px at 85% -10%, rgba(0, 214, 181, .12), transparent 60%);
+  --shadow: 0 0.625rem 1.875rem rgba(11, 27, 45, .14);
+  --shadow-s: 0 2px 0.625rem rgba(11, 27, 45, .09);
+  --grad-page: radial-gradient(68.75rem 32.5rem at 85% -10%, rgba(0, 214, 181, .12), transparent 60%);
   color-scheme: light;
 }
 :root[data-theme="clair"] .topbar { background: rgba(238, 243, 248, .85); }
@@ -44,10 +44,10 @@
 /* Mode projection : texte agrandi, navigation masquée, pour les cours projetés */
 body.projection .sidebar, body.projection .bottomnav, body.projection .topbar { display: none; }
 body.projection .shell { display: block; }
-body.projection .page { max-width: 1500px; padding-top: 18px; }
+body.projection .page { max-width: 93.75rem; padding-top: 1.125rem; }
 body.projection .lesson-body { font-size: clamp(1.4rem, 2.3vw, 2.4rem); line-height: 1.6; }
 body.projection .lesson-body h4 { font-size: 1.15em; }
 body.projection .proj-hide { display: none !important; }
-body.projection .proj-bar { position: fixed; top: calc(10px + var(--sa-t)); right: calc(12px + var(--sa-r)); z-index: 50; }
+body.projection .proj-bar { position: fixed; top: calc(0.625rem + var(--sa-t)); right: calc(0.75rem + var(--sa-r)); z-index: 50; }
 .proj-bar { display: none; }
-body.projection .proj-bar { display: flex; gap: 8px; }
+body.projection .proj-bar { display: flex; gap: 0.5rem; }

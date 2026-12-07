@@ -5,6 +5,7 @@ import { html, ic, esc, mount, $, sheet, avatar } from './ui.js';
 import { N, onNotif } from './notifications.js';
 import * as local from './offline.js';
 import { go, path, back } from './router.js';
+import { canFullscreen, toggleFullscreen, displaySheet, fullscreenOn } from './display.js';
 
 let builtFor = null; let offNotif = null; let offOut = null; let offCache = null;
 const app = () => document.getElementById('app');
@@ -29,7 +30,7 @@ export function build() {
   mount(app(), html`
     <div class="shell">
       <nav class="sidebar" aria-label="Navigation principale">
-        <div class="side-brand"><img src="assets/icons/logo.svg" alt="" width="38" height="38"><div>École Intelligente<small class="ellipsis" style="max-width:170px">${name}</small></div></div>
+        <div class="side-brand"><img src="assets/icons/logo.svg" alt="" width="38" height="38"><div>École Intelligente<small class="ellipsis" style="max-width:10.625rem">${name}</small></div></div>
         ${nav.bar.map((l) => link(l, cur))}
         ${nav.more.length ? html`<div class="side-title">Plus</div>${nav.more.map((l) => link(l, cur))}` : ''}
         ${multi ? html`<div class="side-title">Compte</div><button class="navlink" id="switch" style="background:none;border:0;width:100%">${ic('refresh-cw')}<span class="t">Changer d’espace</span></button>` : ''}
@@ -86,7 +87,11 @@ export function top({ title = '', back: backTo = null, right = '' } = {}) {
     ${brand ? html`<img src="assets/icons/logo.svg" alt="" width="30" height="30"><h1 class="ellipsis">${role() === 'super' ? 'Super administration' : sc?.name || 'École Intelligente'}</h1>` : html`<h1 class="ellipsis">${title}</h1>`}
     <span id="netpill" class="badge warn" hidden></span>
     ${right}
-    <a class="btn ghost icon" id="bell" href="#/notifications" aria-label="Notifications" style="position:relative">${ic('bell')}<span class="navbadge" style="top:3px;left:auto;right:3px" ${N.unread ? '' : 'hidden'}>${N.unread > 9 ? '9+' : N.unread}</span></a>`);
+    ${canFullscreen() ? html`<button class="btn ghost icon" data-fs aria-label="Plein écran" title="Plein écran (F)">${ic(fullscreenOn() ? 'minimize' : 'maximize')}</button>` : ''}
+    <button class="btn ghost icon only-tab" id="disp" aria-label="Affichage" title="Affichage">${ic('monitor')}</button>
+    <a class="btn ghost icon" id="bell" href="#/notifications" aria-label="Notifications" style="position:relative">${ic('bell')}<span class="navbadge" style="top:0.1875rem;left:auto;right:0.1875rem" ${N.unread ? '' : 'hidden'}>${N.unread > 9 ? '9+' : N.unread}</span></a>`);
+  el.querySelector('[data-fs]')?.addEventListener('click', toggleFullscreen);
+  el.querySelector('#disp')?.addEventListener('click', displaySheet);
   el.querySelector('#back')?.addEventListener('click', () => (typeof backTo === 'string' ? back(backTo) : back()));
   drawStatus();
 }
@@ -95,8 +100,8 @@ export function chooseSpace() {
   const acts = active();
   const s = sheet(html`<h2>Changer d’espace</h2>
     <div class="col">
-      ${acts.map((m) => html`<button class="btn block" data-m="${m.id}" style="justify-content:flex-start;min-height:56px">${ic('school')}<span class="grow" style="text-align:left"><b>${m.schools?.name}</b><br><small class="muted">${roleLabel(m.role)}</small></span>${S.current?.id === m.id && S.mode !== 'super' ? ic('check') : ''}</button>`)}
-      ${S.isSuper ? html`<button class="btn block" data-super style="justify-content:flex-start;min-height:56px">${ic('landmark')}<span class="grow" style="text-align:left"><b>Super administration</b><br><small class="muted">Tous les établissements</small></span>${S.mode === 'super' ? ic('check') : ''}</button>` : ''}
+      ${acts.map((m) => html`<button class="btn block" data-m="${m.id}" style="justify-content:flex-start;min-height:3.5rem">${ic('school')}<span class="grow" style="text-align:left"><b>${m.schools?.name}</b><br><small class="muted">${roleLabel(m.role)}</small></span>${S.current?.id === m.id && S.mode !== 'super' ? ic('check') : ''}</button>`)}
+      ${S.isSuper ? html`<button class="btn block" data-super style="justify-content:flex-start;min-height:3.5rem">${ic('landmark')}<span class="grow" style="text-align:left"><b>Super administration</b><br><small class="muted">Tous les établissements</small></span>${S.mode === 'super' ? ic('check') : ''}</button>` : ''}
     </div><button class="btn ghost block" data-close>Fermer</button>`);
   s.el.addEventListener('click', (e) => {
     const m = e.target.closest('[data-m]'); const su = e.target.closest('[data-super]');
@@ -104,10 +109,5 @@ export function chooseSpace() {
     if (su) { switchMode('super'); s.close(); go('/super', { replace: true }); }
   });
 }
-export const fullscreenToggle = async () => {
-  const on = document.body.classList.toggle('projection');
-  try { if (on && document.documentElement.requestFullscreen) await document.documentElement.requestFullscreen(); else if (!on && document.fullscreenElement) await document.exitFullscreen(); } catch { /* le mode agrandi fonctionne aussi sans plein écran */ }
-  return on;
-};
-document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) document.body.classList.remove('projection'); });
+export { togglePresentation as fullscreenToggle } from './display.js';
 export { avatar, esc };

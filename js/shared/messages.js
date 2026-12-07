@@ -39,7 +39,7 @@ export async function list(ctx) {
       const m = last.get(c.id); const n = unread.get(c.id) || 0; const p = other(c);
       return html`<a class="convo" href="#/messages/${c.id}">${avatar(p, '')}<span class="grow" style="min-width:0"><strong class="ellipsis" style="display:block">${p?.full_name || 'Utilisateur'}</strong>
         <span class="muted small ellipsis" style="display:block">${m ? `${m.sender_id === S.user.id ? 'Vous : ' : ''}${m.body || (m.attachment_name ? `Pièce jointe : ${m.attachment_name}` : '')}` : 'Aucun message'}</span></span>
-        <span class="col" style="align-items:flex-end;gap:4px"><span class="muted small">${m ? dRel(m.created_at) : ''}</span>${n ? html`<span class="badge unread">${n}</span>` : ''}</span></a>`;
+        <span class="col" style="align-items:flex-end;gap:0.25rem"><span class="muted small">${m ? dRel(m.created_at) : ''}</span>${n ? html`<span class="badge unread">${n}</span>` : ''}</span></a>`;
     })}</div>` : empty('message-circle', convs.length ? 'Aucun résultat' : 'Aucune conversation', convs.length ? 'Essayez un autre nom.' : can ? 'Écrivez à un professeur, à l’administration ou à un autre membre de votre école.' : 'La messagerie n’est pas ouverte pour votre profil dans cet établissement.'));
   };
   mount(ctx.el, html`<div class="page narrow">

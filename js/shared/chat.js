@@ -28,7 +28,7 @@ function bubble(m) {
     ${attachment(m.att)}
     ${m.body ? html`<div class="pre">${m.body}</div>` : ''}
     <div class="meta">
-      ${m.state === 'failed' ? html`<span>Échec de l’envoi</span><button type="button" class="btn ghost small" data-retry style="min-height:26px;padding:0 8px">Réessayer</button><button type="button" class="btn ghost small" data-drop style="min-height:26px;padding:0 8px">Supprimer</button>`
+      ${m.state === 'failed' ? html`<span>Échec de l’envoi</span><button type="button" class="btn ghost small" data-retry style="min-height:1.625rem;padding:0 0.5rem">Réessayer</button><button type="button" class="btn ghost small" data-drop style="min-height:1.625rem;padding:0 0.5rem">Supprimer</button>`
         : m.state === 'pending' ? html`<span>En attente d’envoi</span>${ic('clock')}`
         : html`<span>${dTime(m.at)}</span>${m.mine && m.showRead ? html`<span class="${m.read ? 'read' : ''}" title="${m.read ? 'Lu' : 'Envoyé'}">${ic(m.read ? 'check-check' : 'check')}</span>` : ''}`}
     </div></div>`;
@@ -40,7 +40,7 @@ export function thread(ctx, cfg) {
   mount(cfg.host, html`<div class="chat" id="chat" aria-live="polite" aria-relevant="additions"></div>
     ${cfg.canSend ? html`<form class="composer" id="cf" novalidate>
       <label class="btn icon" for="cfile" aria-label="Joindre un fichier ou une photo" style="cursor:pointer">${ic('paperclip')}<input id="cfile" type="file" accept="image/*,application/pdf,video/*,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.txt" hidden></label>
-      <div class="grow col" style="gap:6px;min-width:0"><div id="chosen" class="small" hidden></div><textarea id="ta" class="input" rows="1" maxlength="${MAX_CHARS}" placeholder="Écrire un message…" aria-label="Votre message"></textarea></div>
+      <div class="grow col" style="gap:0.375rem;min-width:0"><div id="chosen" class="small" hidden></div><textarea id="ta" class="input" rows="1" maxlength="${MAX_CHARS}" placeholder="Écrire un message…" aria-label="Votre message"></textarea></div>
       <button class="btn primary icon" type="submit" aria-label="Envoyer">${ic('send')}</button></form>`
       : html`<div class="banner info">${ic('info')}${cfg.readOnlyText || 'Vous ne pouvez pas répondre dans cette discussion.'}</div>`}`);
   const chat = cfg.host.querySelector('#chat');
@@ -85,7 +85,7 @@ export function thread(ctx, cfg) {
     if (open && open.dataset.open) {
       const path = open.dataset.open; const img = open.querySelector('img');
       try {
-        if (img) { const u = await F.signedUrl(path); const s = sheet(html`<img src="${u}" alt="Photo agrandie" style="width:100%;border-radius:12px"><button class="btn block" data-close>Fermer</button>`, { label: 'Photo' }); s.el.focus?.(); }
+        if (img) { const u = await F.signedUrl(path); const s = sheet(html`<img src="${u}" alt="Photo agrandie" style="width:100%;border-radius:0.75rem"><button class="btn block" data-close>Fermer</button>`, { label: 'Photo' }); s.el.focus?.(); }
         else await F.openFile(path, open.dataset.name || 'fichier');
       } catch (err) { toast(friendly(err), 'bad'); }
       return;
@@ -102,7 +102,7 @@ export function thread(ctx, cfg) {
     local.loadDraft(draft).then((v) => { if (v && !ta.value) { ta.value = v; grow(); } });
     ta.addEventListener('input', () => { grow(); saveDraft(); });
     const saveDraft = debounce(() => { ta.value ? local.saveDraft(draft, ta.value) : local.dropDraft(draft); }, 400);
-    const showChosen = () => { chip.hidden = !chosen; if (chosen) mount(chip, html`${ic('paperclip')} ${chosen.name} <button type="button" class="btn ghost small" id="rm" aria-label="Retirer le fichier" style="min-height:26px;padding:0 6px">${ic('x')}</button>`); };
+    const showChosen = () => { chip.hidden = !chosen; if (chosen) mount(chip, html`${ic('paperclip')} ${chosen.name} <button type="button" class="btn ghost small" id="rm" aria-label="Retirer le fichier" style="min-height:1.625rem;padding:0 0.375rem">${ic('x')}</button>`); };
     chip.addEventListener('click', (e) => { if (e.target.closest('#rm')) { chosen = null; fileIn.value = ''; showChosen(); } });
     fileIn.addEventListener('change', () => { chosen = fileIn.files[0] || null; showChosen(); });
     ta.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey && matchMedia('(pointer:fine)').matches) { e.preventDefault(); form.requestSubmit(); } });

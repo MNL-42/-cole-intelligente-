@@ -42,9 +42,9 @@ export async function view(ctx) {
   top({ title: c?.title || 'Leçon', back: `/cours/${lesson.course_id}`, right: html`<button class="btn ghost icon" id="proj" aria-label="Mode projection">${ic('presentation')}</button>` });
   const draw = () => {
     const body = { lecon: html`<div class="lesson-body">${rich(lesson.content)}</div>`,
-      resume: html`<div class="col">${lesson.summary ? html`<div class="lesson-body">${rich(lesson.summary)}</div>` : ''}${lesson.key_points ? html`<div class="card flat"><h3>À retenir</h3><div class="lesson-body" style="margin-top:8px">${bullets(lesson.key_points)}</div></div>` : ''}</div>`,
+      resume: html`<div class="col">${lesson.summary ? html`<div class="lesson-body">${rich(lesson.summary)}</div>` : ''}${lesson.key_points ? html`<div class="card flat"><h3>À retenir</h3><div class="lesson-body" style="margin-top:0.5rem">${bullets(lesson.key_points)}</div></div>` : ''}</div>`,
       docs: html`<div class="list">${res.map((r) => html`<button class="item" data-doc="${r.id}" style="background:none;border:0;width:100%;text-align:left;color:inherit"><span class="icobox s c-bl">${ic('file-text')}</span><span class="grow"><strong>${r.title}</strong><span>${r.file_name || r.external_url || ''} ${r.size ? `· ${size(r.size)}` : ''}</span></span>${ic('external-link')}</button>`)}</div>`,
-      exos: html`<div class="col">${lesson.exercises ? html`<div class="lesson-body">${rich(lesson.exercises)}</div>` : ''}${lesson.corrections ? html`<details class="card flat"><summary style="cursor:pointer;font-weight:700">${ic('circle-check')} Voir la correction</summary><div class="lesson-body" style="margin-top:10px">${rich(lesson.corrections)}</div></details>` : ''}</div>` };
+      exos: html`<div class="col">${lesson.exercises ? html`<div class="lesson-body">${rich(lesson.exercises)}</div>` : ''}${lesson.corrections ? html`<details class="card flat"><summary style="cursor:pointer;font-weight:700">${ic('circle-check')} Voir la correction</summary><div class="lesson-body" style="margin-top:0.625rem">${rich(lesson.corrections)}</div></details>` : ''}</div>` };
     mount(ctx.el.querySelector('#body'), body[cur]);
     ctx.el.querySelectorAll('[data-t]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.t === cur)));
   };

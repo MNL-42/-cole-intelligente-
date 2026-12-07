@@ -24,7 +24,7 @@ export async function list(ctx) {
   if (!ctx.alive()) return;
   mount(ctx.el, html`<div class="page"><div class="section-title"><h1>Quiz</h1>${staff ? html`<a class="btn primary small" href="#/quiz/nouveau">${ic('plus')}Nouveau</a>` : ''}</div>
     ${rows.length ? html`<div class="grid auto">${rows.map((q) => { const t = tries.filter((x) => x.quiz_id === q.id); const best = t.length ? t.reduce((m, x) => ((x.score || 0) > (m.score || 0) ? x : m)) : null;
-      return html`<a class="card link col" href="#/quiz/${q.id}" style="gap:8px"><div class="row between"><span class="badge gold">${q.subjects?.name}</span>${staff ? (q.published ? badge('Publié', 'ok') : badge('Brouillon', 'warn')) : best ? badge(best.needs_review ? 'À corriger' : `${nf(best.score, 1)}/${nf(best.max_score)}`, best.needs_review ? 'warn' : 'ok') : badge('À faire')}</div>
+      return html`<a class="card link col" href="#/quiz/${q.id}" style="gap:0.5rem"><div class="row between"><span class="badge gold">${q.subjects?.name}</span>${staff ? (q.published ? badge('Publié', 'ok') : badge('Brouillon', 'warn')) : best ? badge(best.needs_review ? 'À corriger' : `${nf(best.score, 1)}/${nf(best.max_score)}`, best.needs_review ? 'warn' : 'ok') : badge('À faire')}</div>
         <strong class="clamp2">${q.title}</strong><span class="muted small">${q.classes?.name}${q.duration_minutes ? ` · ${q.duration_minutes} min` : ' · sans limite de temps'}</span></a>`; })}</div>`
       : empty('circle-help', staff ? 'Aucun quiz' : 'Aucun quiz disponible', staff ? 'Créez un quiz à choix multiples ou à questions ouvertes.' : 'Vos professeurs n’ont pas encore publié de quiz.')}</div>`);
 }

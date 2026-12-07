@@ -42,12 +42,12 @@ export async function list(ctx) {
     const box = ctx.el.querySelector('#rows');
     mount(box, rows.length ? html`<div class="grid auto">${rows.map((r) => {
       const isSaved = r.file_path && saved.has(r.file_path);
-      return html`<article class="card row" style="gap:12px">
+      return html`<article class="card row" style="gap:0.75rem">
         <span class="icobox c-or">${ic(catIcon(r.category))}</span>
         <a class="grow" href="#/lire/${r.id}" style="color:inherit;text-decoration:none"><strong class="clamp2" style="display:block">${r.title}</strong>
           <span class="muted small">${catName(r.category)}${r.size ? ` · ${size(r.size)}` : ''}${r.subjects?.name ? ` · ${r.subjects.name}` : ''}${r.classes?.name ? ` · ${r.classes.name}` : ''}</span>
           ${r.visibility !== 'school' && staff ? html`<span style="display:block">${badge(r.visibility === 'class' ? 'Classe' : 'Personnel', 'info')}</span>` : ''}</a>
-        <div class="col" style="gap:6px">
+        <div class="col" style="gap:0.375rem">
           <button class="btn small icon" data-fav="${r.id}" aria-pressed="${st.favs.has(r.id)}" aria-label="${st.favs.has(r.id) ? 'Retirer des favoris' : 'Ajouter aux favoris'}" style="${st.favs.has(r.id) ? 'color:var(--gold)' : ''}">${ic('star')}</button>
           ${r.file_path ? html`<button class="btn small icon" data-off="${r.id}" aria-label="${isSaved ? 'Retirer de l’appareil' : 'Télécharger pour lire hors connexion'}" style="${isSaved ? 'color:var(--accent)' : ''}">${ic(isSaved ? 'check-check' : 'cloud-download')}</button>` : ''}
         </div></article>`;
@@ -60,7 +60,7 @@ export async function list(ctx) {
     <div class="chips" id="cats"><button class="chip" aria-pressed="true" data-cat="">Toutes catégories</button>${CATS.map(([k, l]) => html`<button class="chip" aria-pressed="false" data-cat="${k}">${l}</button>`)}</div>
     <div class="grid c2"><select class="input" id="fs" aria-label="Filtrer par matière"><option value="">Toutes les matières</option>${st.subs.map((s) => html`<option value="${s.id}">${s.name}</option>`)}</select>
       <select class="input" id="fc" aria-label="Filtrer par classe"><option value="">Toutes les classes</option>${st.cls.map((c) => html`<option value="${c.id}">${c.name}</option>`)}</select></div>
-    <div class="card gold row" style="gap:12px"><span class="icobox c-or">${ic('cloud-download')}</span><div class="grow"><strong>Mode hors connexion</strong><p class="small muted">Téléchargez vos documents pour les consulter sans Internet.</p></div></div>
+    <div class="card gold row" style="gap:0.75rem"><span class="icobox c-or">${ic('cloud-download')}</span><div class="grow"><strong>Mode hors connexion</strong><p class="small muted">Téléchargez vos documents pour les consulter sans Internet.</p></div></div>
     <div id="rows"></div></div>`);
   draw();
   const el = ctx.el;
@@ -167,7 +167,7 @@ export async function reader(ctx) {
     if (!ctx.alive()) return;
     if (F.isImage(r.mime, r.file_name)) {
       const u = URL.createObjectURL(blob); ctx.onLeave(() => URL.revokeObjectURL(u));
-      mount(view, html`<img src="${u}" alt="${r.title}" style="border-radius:10px;max-width:100%">`);
+      mount(view, html`<img src="${u}" alt="${r.title}" style="border-radius:0.625rem;max-width:100%">`);
     } else if (F.isPdf(r.mime, r.file_name)) await renderPdf(ctx, view, blob, id);
     else mount(view, html`<div class="empty"><span class="icobox c-bl">${ic('file-text')}</span><h3>Aperçu indisponible</h3><p>Ce type de fichier s’ouvre dans une autre application : utilisez « Télécharger ».</p></div>`);
   } catch (err) {
@@ -183,7 +183,7 @@ async function renderPdf(ctx, view, blob, resId) {
   const hist = (await D.q(`hist1:${resId}`, () => db.from('reading_history').select('last_page').eq('user_id', S.user.id).eq('resource_id', resId).maybeSingle()));
   let n = Math.min(Math.max(1, hist?.last_page || 1), doc.numPages); let task = null;
   mount(view, html`<div class="row wrap" style="justify-content:center"><button class="btn small icon" id="pv" aria-label="Page précédente">${ic('arrow-left')}</button>
-    <span class="small">Page <input id="pg" class="input" type="number" min="1" max="${doc.numPages}" value="${n}" style="width:76px;min-height:36px;display:inline-block;padding:4px 8px;text-align:center" aria-label="Numéro de page"> sur ${doc.numPages}</span>
+    <span class="small">Page <input id="pg" class="input" type="number" min="1" max="${doc.numPages}" value="${n}" style="width:4.75rem;min-height:2.25rem;display:inline-block;padding:0.25rem 0.5rem;text-align:center" aria-label="Numéro de page"> sur ${doc.numPages}</span>
     <button class="btn small icon" id="nx" aria-label="Page suivante">${ic('chevron-right')}</button></div><canvas id="cv" aria-label="Page du document"></canvas>`);
   const cv = view.querySelector('#cv'); const pg = view.querySelector('#pg');
   const save = debounce(() => db.from('reading_history').upsert({ user_id: S.user.id, resource_id: resId, school_id: schoolId(), last_page: n, last_read_at: new Date().toISOString() }).then(() => {}), 800);

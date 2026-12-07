@@ -46,12 +46,12 @@ function draw(ctx, d) {
   const recent = [...(d.stats.courses || [])].sort((a, b) => (a.created_at < b.created_at ? 1 : -1)).slice(0, 4);
   mount(ctx.el, html`
   <div class="page">
-    <section class="card row" style="gap:14px">
+    <section class="card row" style="gap:0.875rem">
       ${avatar(p, 'l', S.avatar)}
       <div class="grow">
         <h1>Bonjour ${firstName(p?.full_name) || 'à vous'} !</h1>
         <p class="muted">Apprendre aujourd’hui, c’est réussir demain.</p>
-        <div class="row wrap" style="margin-top:8px;gap:6px"><span class="badge gold">${ic('school')}${sc?.name}</span>${d.classes.map((c) => html`<span class="badge">${c.name}</span>`)}</div>
+        <div class="row wrap" style="margin-top:0.5rem;gap:0.375rem"><span class="badge gold">${ic('school')}${sc?.name}</span>${d.classes.map((c) => html`<span class="badge">${c.name}</span>`)}</div>
       </div>
     </section>
 
@@ -62,10 +62,10 @@ function draw(ctx, d) {
         <div class="card">
           <div class="row between"><h3>Ma progression</h3><span class="bignum gold" style="font-size:1.6rem">${pctv}%</span></div>
           ${progress(pctv, 'gold')}
-          <p class="small muted" style="margin-top:8px">${d.stats.total ? `${d.stats.done} leçon${d.stats.done > 1 ? 's' : ''} terminée${d.stats.done > 1 ? 's' : ''} sur ${d.stats.total}` : 'Les leçons publiées par vos professeurs apparaîtront ici.'}</p>
+          <p class="small muted" style="margin-top:0.5rem">${d.stats.total ? `${d.stats.done} leçon${d.stats.done > 1 ? 's' : ''} terminée${d.stats.done > 1 ? 's' : ''} sur ${d.stats.total}` : 'Les leçons publiées par vos professeurs apparaîtront ici.'}</p>
         </div>
 
-        ${next ? html`<a class="card link row" href="#/lecon/${next.id}" style="gap:14px">
+        ${next ? html`<a class="card link row" href="#/lecon/${next.id}" style="gap:0.875rem">
           <span class="icobox c-bl">${ic('play')}</span>
           <span class="grow"><span class="small gold" style="font-weight:700">COURS DU JOUR</span><strong style="display:block">${next.course.subjects?.name || 'Cours'}</strong><span class="muted small ellipsis" style="display:block">Leçon : ${next.title}</span></span>${ic('chevron-right')}</a>` : ''}
 
@@ -80,7 +80,7 @@ function draw(ctx, d) {
 
         <div class="card">
           <div class="section-title"><h3>Devoirs à rendre</h3><a class="small" href="#/devoirs">Voir tout</a></div>
-          ${todo.length ? html`<div class="list">${todo.map((a) => { const du = dueIn(a.due_at); return html`<a class="item" href="#/devoirs/${a.id}"><span class="icobox s c-or">${ic('clipboard-list')}</span><span class="grow"><strong>${a.title}</strong><span>${a.subjects?.name || ''}</span></span><span class="badge ${du.cls}">${du.txt}</span></a>`; })}</div>` : html`<p class="muted" style="padding:10px 0">Aucun devoir à rendre pour le moment.</p>`}
+          ${todo.length ? html`<div class="list">${todo.map((a) => { const du = dueIn(a.due_at); return html`<a class="item" href="#/devoirs/${a.id}"><span class="icobox s c-or">${ic('clipboard-list')}</span><span class="grow"><strong>${a.title}</strong><span>${a.subjects?.name || ''}</span></span><span class="badge ${du.cls}">${du.txt}</span></a>`; })}</div>` : html`<p class="muted" style="padding:0.625rem 0">Aucun devoir à rendre pour le moment.</p>`}
         </div>
 
         ${evals.length ? html`<div class="card"><h3>Prochaines évaluations</h3><div class="list">${evals.map((a) => html`<a class="item" href="#/devoirs/${a.id}"><span class="icobox s c-ro">${ic('timer')}</span><span class="grow"><strong>${a.title}</strong><span>${a.kind === 'examen' ? 'Examen' : 'Interrogation'} · ${a.subjects?.name || ''}</span></span><span class="badge warn">${dDate(a.due_at)}</span></a>`)}</div></div>` : ''}
@@ -88,15 +88,15 @@ function draw(ctx, d) {
 
       <aside class="col">
         <div class="card"><div class="section-title"><h3>Aujourd’hui</h3><a class="small" href="#/emploi-du-temps">Semaine</a></div>
-          ${d.tt.length ? html`<div class="list">${d.tt.map((t) => { const [i, c] = subjectIcon(t.subjects?.name); return html`<div class="item"><span class="icobox s ${c}">${ic(i)}</span><span class="grow"><strong>${t.subjects?.name}</strong><span>${t.start_time.slice(0, 5)} – ${t.end_time.slice(0, 5)}${t.room ? ` · salle ${t.room}` : ''}</span></span></div>`; })}</div>` : html`<p class="muted" style="padding:10px 0">Pas de cours inscrit à l’emploi du temps aujourd’hui.</p>`}
+          ${d.tt.length ? html`<div class="list">${d.tt.map((t) => { const [i, c] = subjectIcon(t.subjects?.name); return html`<div class="item"><span class="icobox s ${c}">${ic(i)}</span><span class="grow"><strong>${t.subjects?.name}</strong><span>${t.start_time.slice(0, 5)} – ${t.end_time.slice(0, 5)}${t.room ? ` · salle ${t.room}` : ''}</span></span></div>`; })}</div>` : html`<p class="muted" style="padding:0.625rem 0">Pas de cours inscrit à l’emploi du temps aujourd’hui.</p>`}
         </div>
 
         <div class="card"><div class="section-title"><h3>Cours récents</h3><a class="small" href="#/cours">Tous</a></div>
-          ${recent.length ? html`<div class="list">${recent.map((c) => { const [i, col] = subjectIcon(c.subjects?.name); return html`<a class="item" href="#/cours/${c.id}"><span class="icobox s ${col}">${ic(i)}</span><span class="grow"><strong>${c.title}</strong><span>${c.subjects?.name || ''} · ${(c.lessons || []).length} leçon${(c.lessons || []).length > 1 ? 's' : ''}</span></span></a>`; })}</div>` : html`<p class="muted" style="padding:10px 0">Aucun cours publié pour l’instant.</p>`}
+          ${recent.length ? html`<div class="list">${recent.map((c) => { const [i, col] = subjectIcon(c.subjects?.name); return html`<a class="item" href="#/cours/${c.id}"><span class="icobox s ${col}">${ic(i)}</span><span class="grow"><strong>${c.title}</strong><span>${c.subjects?.name || ''} · ${(c.lessons || []).length} leçon${(c.lessons || []).length > 1 ? 's' : ''}</span></span></a>`; })}</div>` : html`<p class="muted" style="padding:0.625rem 0">Aucun cours publié pour l’instant.</p>`}
         </div>
 
         <div class="card"><div class="section-title"><h3>Bibliothèque</h3><a class="small" href="#/bibliotheque">Ouvrir</a></div>
-          ${d.res.length ? html`<div class="list">${d.res.map((r) => html`<a class="item" href="#/lire/${r.id}"><span class="icobox s c-bl">${ic('file-text')}</span><span class="grow"><strong class="ellipsis">${r.title}</strong><span>${r.subjects?.name || 'Document'}</span></span></a>`)}</div>` : html`<p class="muted" style="padding:10px 0">La bibliothèque de l’école est encore vide.</p>`}
+          ${d.res.length ? html`<div class="list">${d.res.map((r) => html`<a class="item" href="#/lire/${r.id}"><span class="icobox s c-bl">${ic('file-text')}</span><span class="grow"><strong class="ellipsis">${r.title}</strong><span>${r.subjects?.name || 'Document'}</span></span></a>`)}</div>` : html`<p class="muted" style="padding:0.625rem 0">La bibliothèque de l’école est encore vide.</p>`}
         </div>
 
         ${teachers.length ? html`<div class="card"><h3>Mes professeurs</h3><div class="list">${teachers.map((t) => html`<div class="item">${avatar({ full_name: t.profiles?.full_name }, 's')}<span class="grow"><strong>${t.profiles?.full_name || 'Professeur'}</strong><span>${d.links.filter((x) => x.teacher_id === t.teacher_id).map((x) => x.subjects?.name).filter(Boolean).join(', ')}</span></span>${canMessage() ? html`<a class="btn small icon" href="#/messages/nouveau?avec=${t.teacher_id}" aria-label="Écrire">${ic('message-circle')}</a>` : ''}</div>`)}</div></div>` : ''}

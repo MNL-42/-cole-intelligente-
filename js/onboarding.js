@@ -12,7 +12,7 @@ const brand = (sub = 'Plateforme éducative multi-établissements') => html`<div
 const wrap = (inner) => html`<main class="auth"><div class="auth-card">${inner}</div></main>`;
 
 function pwField(name = 'password', label = 'Mot de passe', auto = 'current-password') {
-  return html`<div class="field"><label for="${name}">${label}</label><div class="input-icon">${ic('lock')}<input class="input" id="${name}" name="${name}" type="password" autocomplete="${auto}" required minlength="8" style="padding-right:48px"><button type="button" class="btn ghost icon small eye" data-eye aria-label="Afficher le mot de passe">${ic('eye')}</button></div></div>`;
+  return html`<div class="field"><label for="${name}">${label}</label><div class="input-icon">${ic('lock')}<input class="input" id="${name}" name="${name}" type="password" autocomplete="${auto}" required minlength="8" style="padding-right:3rem"><button type="button" class="btn ghost icon small eye" data-eye aria-label="Afficher le mot de passe">${ic('eye')}</button></div></div>`;
 }
 function bindEye(root) {
   root.querySelectorAll('[data-eye]').forEach((b) => b.addEventListener('click', () => {
@@ -86,7 +86,7 @@ export async function signup(ctx) {
       <div class="field"><label for="email">Adresse e-mail</label><div class="input-icon">${ic('mail')}<input class="input" id="email" name="email" type="email" autocomplete="email" inputmode="email" required></div></div>
       ${pwField('password', 'Mot de passe (8 caractères minimum)', 'new-password')}
       <div class="field"><span class="label">Vous êtes</span>
-        <div class="grid c2" role="radiogroup">${roles.map(([v, l, i], k) => html`<label class="option" style="cursor:pointer;min-height:48px"><input type="radio" name="role" value="${v}" ${k === 0 ? raw('checked') : ''} style="accent-color:var(--accent)">${ic(i)}<span>${l}</span></label>`)}</div></div>
+        <div class="grid c2" role="radiogroup">${roles.map(([v, l, i], k) => html`<label class="option" style="cursor:pointer;min-height:3rem"><input type="radio" name="role" value="${v}" ${k === 0 ? raw('checked') : ''} style="accent-color:var(--accent)">${ic(i)}<span>${l}</span></label>`)}</div></div>
       <div class="field" id="schoolbox"><label for="ecole">Votre établissement</label><div class="input-icon">${ic('school')}<select class="input" id="ecole" name="ecole"><option value="">Chargement…</option></select></div>
         <span class="hint" id="schoolhint">Vous entrez tout de suite dans l’établissement.</span></div>
       <div id="newbox" hidden><div class="field"><label for="sname">Nom de votre établissement</label><div class="input-icon">${ic('landmark')}<input class="input" id="sname" name="sname" maxlength="120" placeholder="Ex. Institut Lumumba"></div></div>
@@ -126,7 +126,7 @@ export async function signup(ctx) {
 export function verifyEmail(ctx) {
   const mail = query().get('e') || '';
   mount(ctx.el, wrap(html`${brand('Vérifiez votre messagerie')}
-    <div class="card col center"><span class="icobox c-tq" style="margin:0 auto;width:60px;height:60px">${ic('mail')}</span>
+    <div class="card col center"><span class="icobox c-tq" style="margin:0 auto;width:3.75rem;height:3.75rem">${ic('mail')}</span>
       <h2>Un e-mail vous a été envoyé</h2>
       <p class="muted">Ouvrez le message reçu${mail ? html` sur <b>${mail}</b>` : ''} et appuyez sur le lien de confirmation. Pensez à regarder dans les courriers indésirables. Revenez ensuite vous connecter.</p>
       <a class="btn primary block" href="#/connexion">J’ai confirmé : me connecter</a>
@@ -176,7 +176,7 @@ export async function join(ctx) {
     ${mine.length ? html`<div class="card"><h3>Vos demandes en cours</h3><div class="list">${mine.map((m) => html`<div class="item"><span class="icobox s">${ic('clock')}</span><span class="grow"><strong>${m.schools?.name}</strong><span>${roleLabel(m.role)} · en attente de validation</span></span><button class="btn small" data-cancel="${m.id}">Annuler</button></div>`)}</div></div>` : ''}
     <form class="form card" id="f" novalidate>
       <div class="field"><label for="ecole">Établissement</label><div class="input-icon">${ic('school')}<select class="input" id="ecole" name="ecole"><option value="">Chargement…</option></select></div></div>
-      <div class="field"><span class="label">Vous êtes</span><div class="grid c2">${roles.map(([v, l, i], k) => html`<label class="option" style="cursor:pointer;min-height:48px"><input type="radio" name="role" value="${v}" ${k === 0 ? raw('checked') : ''} style="accent-color:var(--accent)">${ic(i)}<span>${l}</span></label>`)}</div></div>
+      <div class="field"><span class="label">Vous êtes</span><div class="grid c2">${roles.map(([v, l, i], k) => html`<label class="option" style="cursor:pointer;min-height:3rem"><input type="radio" name="role" value="${v}" ${k === 0 ? raw('checked') : ''} style="accent-color:var(--accent)">${ic(i)}<span>${l}</span></label>`)}</div></div>
       <button class="btn primary block" type="submit">Continuer</button>
     </form>
     <a class="btn block" href="#/nouvelle-ecole">${ic('landmark')}Je dirige un établissement : l’inscrire</a>
@@ -218,7 +218,7 @@ export async function waiting(ctx) {
     const mine = A.waiting();
     mount(ctx.el, wrap(html`${brand('Demande en attente')}
       <div class="card col">
-        <span class="icobox c-or" style="width:60px;height:60px;margin:0 auto">${ic('clock')}</span>
+        <span class="icobox c-or" style="width:3.75rem;height:3.75rem;margin:0 auto">${ic('clock')}</span>
         <h2 class="center">En attente de validation</h2>
         <p class="muted center">La direction de l’établissement doit valider votre accès (un clic). Vous serez prévenu(e) dès que c’est fait ; cette page se met à jour toute seule.</p>
         <div class="list">${mine.map((m) => html`<div class="item"><span class="icobox s">${ic('school')}</span><span class="grow"><strong>${m.schools?.name}</strong><span>${roleLabel(m.role)} · demandé ${dRel(m.created_at)}</span></span><button class="btn small" data-cancel="${m.id}">Annuler</button></div>`)}</div>
@@ -244,7 +244,7 @@ export async function waiting(ctx) {
 export function schoolWaiting(ctx) {
   const sc = S.current?.schools; const sus = sc?.status === 'suspended';
   mount(ctx.el, wrap(html`${brand(sc?.name || '')}
-    <div class="card col center"><span class="icobox ${sus ? 'c-ro' : 'c-or'}" style="width:60px;height:60px;margin:0 auto">${ic(sus ? 'ban' : 'clock')}</span>
+    <div class="card col center"><span class="icobox ${sus ? 'c-ro' : 'c-or'}" style="width:3.75rem;height:3.75rem;margin:0 auto">${ic(sus ? 'ban' : 'clock')}</span>
       <h2>${sus ? 'Établissement suspendu' : 'Établissement en cours de validation'}</h2>
       <p class="muted">${sus ? 'L’accès à cet établissement est suspendu pour le moment. Contactez la plateforme pour en savoir plus.' : 'L’équipe de la plateforme examine votre demande. Vous pourrez commencer à configurer l’établissement dès sa validation.'}</p>
       <button class="btn primary block" id="refresh">${ic('refresh-cw')}Actualiser</button>

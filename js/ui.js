@@ -107,7 +107,7 @@ export function avatar(p, cls = '', url = '') {
   return url ? html`<span class="avatar ${cls}"><img src="${url}" alt="" loading="lazy"></span>` : html`<span class="avatar ${cls}" aria-hidden="true">${initials(name)}</span>`;
 }
 export const empty = (icon, title, text = '', action = '') => html`<div class="empty"><span class="icobox c-tq">${ic(icon)}</span><h3>${title}</h3>${text ? html`<p>${text}</p>` : ''}${action}</div>`;
-export const skeleton = (n = 3) => html`<div class="col" aria-busy="true" aria-label="Chargement">${Array.from({ length: n }, () => html`<div class="skeleton" style="height:64px"></div>`)}</div>`;
+export const skeleton = (n = 3) => html`<div class="col" aria-busy="true" aria-label="Chargement">${Array.from({ length: n }, () => html`<div class="skeleton" style="height:4rem"></div>`)}</div>`;
 export const progress = (v, cls = '') => html`<div class="progress ${cls}" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(v)}"><i style="width:${Math.max(0, Math.min(100, v))}%"></i></div>`;
 export const badge = (txt, kind = '') => html`<span class="badge ${kind}">${txt}</span>`;
 export const subjectIcon = (name = '') => {

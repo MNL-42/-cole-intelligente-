@@ -13,6 +13,12 @@ Application en ligne : https://mnl-42.github.io/-cole-intelligente-/
 - **Direction** : l'établissement est créé et actif dès l'inscription. La plateforme peut le suspendre.
 - Classes, matières, élèves, devoirs, quiz, notes, annonces, messages, SOS et bibliothèque sont gérés par établissement. Hors connexion, les envois restent « en attente » jusqu'à confirmation du serveur.
 
+## Affichage sur tous les écrans
+
+- L'interface se met à l'échelle de l'écran : taille normale jusqu'à ~1200 px de côté, puis proportionnelle au plus petit côté (télévision, 4K, mur d'images carré ou panoramique).
+- Tout est en `rem`; l'agencement (menu en bas, menu étroit, menu complet, colonnes) dépend de la place réelle, via des classes posées par `js/display.js`.
+- **Plein écran** : bouton dans la barre du haut, bouton flottant sur les écrans de connexion, ou touche **F**. **Mode présentation** (plein écran sans menus) et **taille réglable** (85 % à 300 %, mémorisée) dans le panneau « Affichage ».
+
 ## Contenu du dépôt
 
 | Dossier | Rôle |

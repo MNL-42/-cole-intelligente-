@@ -34,9 +34,9 @@ export async function home(ctx) {
     const count = (s) => rows.filter((r) => r.status === s).length;
     const host = ctx.el.querySelector('#list'); if (!host) return;
     mount(host, html`
-      ${pend.filter((p) => !have.has(p.id)).map((p) => html`<div class="card row" style="gap:12px;border-style:dashed"><span class="icobox c-or">${ic('clock')}</span><div class="grow"><strong class="clamp2">${p.payload.description}</strong><span class="muted small">${p.state === 'failed' ? 'L’envoi a échoué' : 'En attente d’envoi : elle partira dès que la connexion revient.'}</span></div>
+      ${pend.filter((p) => !have.has(p.id)).map((p) => html`<div class="card row" style="gap:0.75rem;border-style:dashed"><span class="icobox c-or">${ic('clock')}</span><div class="grow"><strong class="clamp2">${p.payload.description}</strong><span class="muted small">${p.state === 'failed' ? 'L’envoi a échoué' : 'En attente d’envoi : elle partira dès que la connexion revient.'}</span></div>
         ${p.state === 'failed' ? html`<button class="btn small" data-retry>Réessayer</button><button class="btn small ghost" data-drop="${p.id}" aria-label="Supprimer">${ic('trash-2')}</button>` : ''}</div>`)}
-      ${shown.length ? html`<div class="col">${shown.map((r) => html`<a class="card link row" href="#/sos/${r.id}" style="gap:12px">
+      ${shown.length ? html`<div class="col">${shown.map((r) => html`<a class="card link row" href="#/sos/${r.id}" style="gap:0.75rem">
         ${isStudent ? html`<span class="icobox c-ro">${ic('triangle-alert')}</span>` : avatar(r.student, '')}
         <span class="grow"><strong class="clamp2" style="display:block">${r.description}</strong>
           <span class="muted small">${isStudent ? `${r.teacher?.full_name || 'Professeur'} · ` : `${r.student?.full_name || 'Élève'} · ${r.classes?.name || ''} · `}${r.subjects?.name || ''} · ${dRel(r.updated_at)}</span></span>
@@ -48,7 +48,7 @@ export async function home(ctx) {
   if (!ctx.alive()) return;
   mount(ctx.el, html`<div class="page narrow">
     ${isStudent ? html`<section class="sos-hero"><span class="alert">${ic('triangle-alert')}</span><h1>SOS</h1><p class="muted">Besoin d’aide ? Envoyez votre question à un professeur : il vous répond ici.</p>
-      <a class="btn danger block" href="#/sos/nouveau" style="max-width:340px">${ic('send')}Demander de l’aide</a></section>`
+      <a class="btn danger block" href="#/sos/nouveau" style="max-width:21.25rem">${ic('send')}Demander de l’aide</a></section>`
       : html`<div class="section-title"><h1>Demandes SOS</h1></div>`}
     <div class="chips" role="group" aria-label="Filtrer par statut">${[['all', 'Toutes'], ['pending', 'En attente'], ['in_progress', 'En cours'], ['resolved', 'Résolues']].map(([k, l]) => html`<button class="chip" data-f="${k}" aria-pressed="${k === filter}">${l}<span class="n"></span></button>`)}</div>
     <div id="list" class="col"></div></div>`);
@@ -79,12 +79,12 @@ export async function create(ctx) {
       <div class="field"><span class="label">Photo ou document (facultatif, 3 fichiers maximum)</span>
         <div class="row wrap"><label class="btn small" style="cursor:pointer">${ic('camera')}Prendre une photo<input type="file" id="cam" accept="image/*" capture="environment" hidden></label>
           <label class="btn small" style="cursor:pointer">${ic('paperclip')}Joindre un fichier<input type="file" id="pick" accept="image/*,application/pdf,video/*" multiple hidden></label></div>
-        <div id="chosen" class="col" style="gap:6px"></div></div>
+        <div id="chosen" class="col" style="gap:0.375rem"></div></div>
       <button class="btn danger block" type="submit">${ic('send')}Envoyer ma demande</button>
       <p class="muted small">Votre demande est enregistrée sur l’appareil et envoyée dès que la connexion le permet.</p>
     </form></div>`);
   const f = ctx.el.querySelector('#f'); const box = ctx.el.querySelector('#chosen');
-  const redraw = () => mount(box, html`${files.map((x, i) => html`<div class="row small" style="gap:8px">${ic('paperclip')}<span class="grow ellipsis">${x.name}</span><span class="muted">${size(x.size)}</span><button type="button" class="btn ghost small icon" data-rm="${i}" aria-label="Retirer ${x.name}">${ic('x')}</button></div>`)}`);
+  const redraw = () => mount(box, html`${files.map((x, i) => html`<div class="row small" style="gap:0.5rem">${ic('paperclip')}<span class="grow ellipsis">${x.name}</span><span class="muted">${size(x.size)}</span><button type="button" class="btn ghost small icon" data-rm="${i}" aria-label="Retirer ${x.name}">${ic('x')}</button></div>`)}`);
   const add = (list) => { for (const x of list) { if (files.length >= 3) { toast('Trois fichiers au maximum.'); break; } files.push(x); } redraw(); };
   f.querySelector('#cam').addEventListener('change', (e) => { add([...e.target.files]); e.target.value = ''; });
   f.querySelector('#pick').addEventListener('change', (e) => { add([...e.target.files]); e.target.value = ''; });
@@ -129,7 +129,7 @@ export async function thread(ctx) {
   const head = ctx.el.querySelector('#head');
   const drawHead = () => {
     mount(head, html`<div class="row between wrap"><div class="row"><span class="badge gold">${req.subjects?.name}</span><span class="badge">${req.classes?.name}</span></div>${sBadge(req.status)}</div>
-      <div class="row" style="gap:12px">${avatar(isStudent ? req.teacher : req.student, '')}<div class="grow"><strong>${isStudent ? req.teacher?.full_name : req.student?.full_name}</strong><div class="muted small">${isStudent ? 'Professeur' : 'Élève'} · ${dDateTime(req.created_at)}</div></div></div>
+      <div class="row" style="gap:0.75rem">${avatar(isStudent ? req.teacher : req.student, '')}<div class="grow"><strong>${isStudent ? req.teacher?.full_name : req.student?.full_name}</strong><div class="muted small">${isStudent ? 'Professeur' : 'Élève'} · ${dDateTime(req.created_at)}</div></div></div>
       <p class="pre">${req.description}</p>
       ${isTeacher && req.status !== 'resolved' ? html`<button class="btn primary" id="res">${ic('circle-check')}Marquer comme résolue</button>` : ''}
       ${isTeacher && req.status === 'resolved' ? html`<button class="btn" id="reopen">${ic('rotate-ccw')}Rouvrir la demande</button>` : ''}

@@ -9,6 +9,8 @@ import { homeFor } from './permissions.js';
 import { html, ic, mount, toast } from './ui.js';
 import { registerOutboxHandlers } from './outbox.js';
 import * as local from './offline.js';
+import { initDisplay } from './display.js';
+initDisplay();
 
 const PUBLIC = ['/bienvenue', '/connexion', '/inscription', '/mot-de-passe', '/verifier-email'];
 const NO_SCHOOL = ['/rejoindre', '/nouvelle-ecole', '/attente', '/profil'];
@@ -141,5 +143,5 @@ async function boot() {
 boot().catch((e) => {
   console.error(e);
   const b = document.getElementById('boot');
-  if (b) b.innerHTML = '<img src="assets/icons/logo.svg" alt="" width="64" height="64"><strong>Impossible de démarrer</strong><span>Vérifiez votre connexion puis rechargez la page.</span><button class="btn primary" onclick="location.reload()" style="margin-top:12px">Recharger</button>';
+  if (b) b.innerHTML = '<img src="assets/icons/logo.svg" alt="" width="64" height="64"><strong>Impossible de démarrer</strong><span>Vérifiez votre connexion puis rechargez la page.</span><button class="btn primary" onclick="location.reload()" style="margin-top:0.75rem">Recharger</button>';
 });

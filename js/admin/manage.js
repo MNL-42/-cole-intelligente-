@@ -25,7 +25,7 @@ export async function dashboard(ctx) {
   const sc = school();
   const T = (href, icon, color, label, badgeN) => html`<a class="tile" href="${href}"><span class="icobox ${color}">${ic(icon)}</span>${label}${badgeN ? html`<span class="navbadge">${badgeN}</span>` : ''}</a>`;
   mount(ctx.el, html`<div class="page">
-    <section class="card row" style="gap:14px">${avatar(S.profile, 'l', S.avatar)}<div class="grow"><h1>Bonjour ${firstName(S.profile?.full_name) || ''} !</h1><p class="muted">Administration de ${sc?.name}</p></div></section>
+    <section class="card row" style="gap:0.875rem">${avatar(S.profile, 'l', S.avatar)}<div class="grow"><h1>Bonjour ${firstName(S.profile?.full_name) || ''} !</h1><p class="muted">Administration de ${sc?.name}</p></div></section>
     ${n.pendingMembers || n.pendingParents ? html`<div class="banner">${ic('user-check')}<span class="grow">${n.pendingMembers ? `${n.pendingMembers} inscription${n.pendingMembers > 1 ? 's' : ''} à valider` : ''}${n.pendingMembers && n.pendingParents ? ' · ' : ''}${n.pendingParents ? `${n.pendingParents} lien${n.pendingParents > 1 ? 's' : ''} parent à valider` : ''}</span><a class="btn small primary" href="#/gestion/${n.pendingMembers ? 'membres' : 'parents'}">Traiter</a></div>` : ''}
     <section class="grid c3"><div class="stat"><b>${nf(n.students)}</b><span>Élèves</span></div><div class="stat"><b>${nf(n.teachers)}</b><span>Professeurs</span></div><div class="stat"><b>${nf(n.classes)}</b><span>Classes</span></div></section>
     <div class="tiles">${T('#/gestion/membres', 'users', 'c-em', 'Membres', n.pendingMembers)}${T('#/gestion/classes', 'graduation-cap', 'c-bl', 'Classes')}${T('#/gestion/matieres', 'book', 'c-or', 'Matières')}${T('#/gestion/emploi', 'calendar-days', 'c-vi', 'Emploi du temps')}${T('#/gestion/parents', 'user-check', 'c-tq', 'Parents', n.pendingParents)}${T('#/annonces', 'megaphone', 'c-ro', 'Annonces')}${T('#/bibliotheque', 'library', 'c-bl', 'Bibliothèque')}${T('#/gestion/stats', 'chart-column', 'c-em', 'Statistiques')}${T('#/gestion/ecole', 'settings', 'c-or', 'Paramètres')}${T('#/gestion/journal', 'history', 'c-vi', 'Journal')}${T('#/sos', 'triangle-alert', 'c-ro', 'SOS', 0)}</div></div>`);
@@ -38,12 +38,12 @@ export async function settings(ctx) {
   const sc = school(); const sid = schoolId();
   const logo = sc?.logo_path ? db.storage.from('branding').getPublicUrl(sc.logo_path).data.publicUrl : '';
   mount(ctx.el, html`<div class="page narrow"><form class="card form" id="f" novalidate><h1>Paramètres</h1>
-    <div class="row" style="gap:14px">${logo ? html`<img src="${logo}" alt="Logo de l’école" width="64" height="64" style="border-radius:14px;object-fit:cover" data-fb>` : html`<span class="icobox l c-or">${ic('school')}</span>`}<label class="btn small" style="cursor:pointer">${ic('upload')}Changer le logo<input type="file" name="logo" accept="image/png,image/jpeg,image/webp" hidden></label><span id="ln" class="muted small"></span></div>
+    <div class="row" style="gap:0.875rem">${logo ? html`<img src="${logo}" alt="Logo de l’école" width="64" height="64" style="border-radius:0.875rem;object-fit:cover" data-fb>` : html`<span class="icobox l c-or">${ic('school')}</span>`}<label class="btn small" style="cursor:pointer">${ic('upload')}Changer le logo<input type="file" name="logo" accept="image/png,image/jpeg,image/webp" hidden></label><span id="ln" class="muted small"></span></div>
     <div class="field"><label for="n">Nom de l’établissement</label><input class="input" id="n" name="name" maxlength="120" value="${sc?.name || ''}"></div>
     <div class="grid c2"><div class="field"><label for="c">Ville</label><input class="input" id="c" name="city" maxlength="80" value="${sc?.city || ''}"></div><div class="field"><label for="m">Devise</label><input class="input" id="m" name="motto" maxlength="160" value="${sc?.motto || ''}"></div></div>
     <h3>Messagerie</h3>
-    <label class="row" style="gap:10px"><input type="checkbox" name="stu" ${sc?.students_can_message ? 'checked' : ''}> Les élèves peuvent écrire à leurs professeurs</label>
-    <label class="row" style="gap:10px"><input type="checkbox" name="par" ${sc?.parents_can_message_teachers ? 'checked' : ''}> Les parents peuvent écrire aux professeurs de leur enfant</label>
+    <label class="row" style="gap:0.625rem"><input type="checkbox" name="stu" ${sc?.students_can_message ? 'checked' : ''}> Les élèves peuvent écrire à leurs professeurs</label>
+    <label class="row" style="gap:0.625rem"><input type="checkbox" name="par" ${sc?.parents_can_message_teachers ? 'checked' : ''}> Les parents peuvent écrire aux professeurs de leur enfant</label>
     <p class="muted small">Les messages restent toujours limités aux personnes de votre établissement.</p>
     <button class="btn primary" type="submit">Enregistrer</button></form></div>`);
   const f = ctx.el.querySelector('#f');

@@ -41,21 +41,21 @@
   --warn-soft: rgba(245, 181, 68, .14);
   --info: #4CB8F0;
   --info-soft: rgba(76, 184, 240, .14);
-  --shadow: 0 10px 30px rgba(0, 0, 0, .28);
-  --shadow-s: 0 2px 10px rgba(0, 0, 0, .22);
-  --glow: 0 0 0 1px rgba(16, 185, 129, .35), 0 8px 28px rgba(16, 185, 129, .18);
+  --shadow: 0 0.625rem 1.875rem rgba(0, 0, 0, .28);
+  --shadow-s: 0 2px 0.625rem rgba(0, 0, 0, .22);
+  --glow: 0 0 0 1px rgba(16, 185, 129, .35), 0 0.5rem 1.75rem rgba(16, 185, 129, .18);
   --grad-accent: linear-gradient(135deg, var(--emeraude), var(--turquoise));
   --grad-gold: linear-gradient(180deg, #F2D675, #C29B22);
-  --grad-page: radial-gradient(1100px 520px at 85% -10%, rgba(0, 214, 181, .10), transparent 60%),
-               radial-gradient(900px 480px at -10% 8%, rgba(212, 175, 55, .07), transparent 55%);
+  --grad-page: radial-gradient(68.75rem 32.5rem at 85% -10%, rgba(0, 214, 181, .10), transparent 60%),
+               radial-gradient(56.25rem 30rem at -10% 8%, rgba(212, 175, 55, .07), transparent 55%);
 
   /* Formes et espacements */
-  --r-xl: 24px;
-  --r-l: 18px;
-  --r-m: 14px;
-  --r-s: 10px;
-  --gap: 16px;
-  --pad: 16px;
+  --r-xl: 1.5rem;
+  --r-l: 1.125rem;
+  --r-m: 0.875rem;
+  --r-s: 0.625rem;
+  --gap: 1rem;
+  --pad: 1rem;
 
   /* Typographie */
   --font-t: 'Sora', 'Segoe UI', system-ui, -apple-system, sans-serif;
@@ -66,14 +66,18 @@
   --lh: 1.5;
 
   /* Mise en page */
-  --nav-h: 64px;
-  --top-h: 56px;
-  --side-w: 264px;
-  --rail-w: 92px;
+  --nav-h: 4rem;
+  --top-h: 3.5rem;
+  --side-w: 16.5rem;
+  --rail-w: 5.75rem;
   --sa-t: env(safe-area-inset-top, 0px);
   --sa-b: env(safe-area-inset-bottom, 0px);
   --sa-l: env(safe-area-inset-left, 0px);
   --sa-r: env(safe-area-inset-right, 0px);
   --ease: cubic-bezier(.2, .7, .2, 1);
+  --ui-zoom: 1;
   color-scheme: dark;
 }
+
+/* Échelle fluide : 16 px jusqu'à environ 1200 px de côté, puis proportionnelle au plus petit côté de l'écran (télévision, mur d'images). */
+html { font-size: calc(max(1rem, 1.35vmin) * var(--ui-zoom)); }
