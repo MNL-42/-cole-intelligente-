@@ -1,0 +1,79 @@
+/* Polices hébergées avec l'application : rien n'est chargé depuis un serveur tiers. */
+@font-face { font-family: 'Sora'; font-weight: 600; font-style: normal; font-display: swap; src: url('../assets/fonts/sora-latin-600-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Sora'; font-weight: 700; font-style: normal; font-display: swap; src: url('../assets/fonts/sora-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Sora'; font-weight: 800; font-style: normal; font-display: swap; src: url('../assets/fonts/sora-latin-800-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Manrope'; font-weight: 400; font-style: normal; font-display: swap; src: url('../assets/fonts/manrope-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Manrope'; font-weight: 500; font-style: normal; font-display: swap; src: url('../assets/fonts/manrope-latin-500-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Manrope'; font-weight: 600; font-style: normal; font-display: swap; src: url('../assets/fonts/manrope-latin-600-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Manrope'; font-weight: 700; font-style: normal; font-display: swap; src: url('../assets/fonts/manrope-latin-700-normal.woff2') format('woff2'); }
+
+:root {
+  /* Palette imposée */
+  --nuit: #06111F;
+  --nuit-2: #0B1B2D;
+  --emeraude: #10B981;
+  --turquoise: #00D6B5;
+  --or: #D4AF37;
+  --blanc: #F5F7FA;
+  --gris: #94A3B8;
+
+  /* Rôles de couleur (thème sombre par défaut) */
+  --bg: var(--nuit);
+  --bg-2: var(--nuit-2);
+  --surface: rgba(20, 42, 68, .52);
+  --surface-2: rgba(255, 255, 255, .045);
+  --surface-solid: #0E2238;
+  --surface-hover: rgba(255, 255, 255, .075);
+  --line: rgba(148, 163, 184, .18);
+  --line-strong: rgba(148, 163, 184, .32);
+  --text: var(--blanc);
+  --text-2: #C3CDDA;
+  --muted: var(--gris);
+  --accent: var(--emeraude);
+  --accent-2: var(--turquoise);
+  --accent-ink: #04231C;
+  --gold: var(--or);
+  --gold-soft: rgba(212, 175, 55, .14);
+  --accent-soft: rgba(16, 185, 129, .14);
+  --danger: #F2555A;
+  --danger-soft: rgba(242, 85, 90, .14);
+  --warn: #F5B544;
+  --warn-soft: rgba(245, 181, 68, .14);
+  --info: #4CB8F0;
+  --info-soft: rgba(76, 184, 240, .14);
+  --shadow: 0 10px 30px rgba(0, 0, 0, .28);
+  --shadow-s: 0 2px 10px rgba(0, 0, 0, .22);
+  --glow: 0 0 0 1px rgba(16, 185, 129, .35), 0 8px 28px rgba(16, 185, 129, .18);
+  --grad-accent: linear-gradient(135deg, var(--emeraude), var(--turquoise));
+  --grad-gold: linear-gradient(180deg, #F2D675, #C29B22);
+  --grad-page: radial-gradient(1100px 520px at 85% -10%, rgba(0, 214, 181, .10), transparent 60%),
+               radial-gradient(900px 480px at -10% 8%, rgba(212, 175, 55, .07), transparent 55%);
+
+  /* Formes et espacements */
+  --r-xl: 24px;
+  --r-l: 18px;
+  --r-m: 14px;
+  --r-s: 10px;
+  --gap: 16px;
+  --pad: 16px;
+
+  /* Typographie */
+  --font-t: 'Sora', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font: 'Manrope', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+  --fs-s: .8125rem;
+  --fs: .9375rem;
+  --fs-l: 1.0625rem;
+  --lh: 1.5;
+
+  /* Mise en page */
+  --nav-h: 64px;
+  --top-h: 56px;
+  --side-w: 264px;
+  --rail-w: 92px;
+  --sa-t: env(safe-area-inset-top, 0px);
+  --sa-b: env(safe-area-inset-bottom, 0px);
+  --sa-l: env(safe-area-inset-left, 0px);
+  --sa-r: env(safe-area-inset-right, 0px);
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  color-scheme: dark;
+}

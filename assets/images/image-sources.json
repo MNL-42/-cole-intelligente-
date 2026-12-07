@@ -1,0 +1,99 @@
+{
+  "_lisez_moi": "Photos libres de droits. Chaque adresse a été relevée sur la page officielle de la photo (champ « page »). Le téléchargement direct n'a pas pu être testé depuis l'environnement de développement : si une image ne se charge pas, l'application affiche automatiquement l'illustration de remplacement (champ « repli »). Les paramètres w, h et fit servent à demander une version réduite pour les connexions faibles.",
+  "accueil_eleves": {
+    "url": "https://images.pexels.com/photos/19348206/pexels-photo-19348206.jpeg?auto=compress&cs=tinysrgb&h=627&fit=crop&w=1200",
+    "base": "https://images.pexels.com/photos/19348206/pexels-photo-19348206.jpeg",
+    "page": "https://www.pexels.com/photo/students-in-uniforms-of-an-african-school-19348206/",
+    "source": "Pexels",
+    "titre": "Students in Uniforms of an African School",
+    "auteur": "Workman House",
+    "licence": "Licence Pexels : usage libre, sans obligation de mention (https://www.pexels.com/license/)",
+    "alt": "Élèves en uniforme d'une école africaine",
+    "ratio": "16/9",
+    "repli": "assets/images/repli.svg"
+  },
+  "classe_souriante": {
+    "url": "https://images.pexels.com/photos/36830932/pexels-photo-36830932.jpeg?auto=compress&cs=tinysrgb&h=627&fit=crop&w=1200",
+    "base": "https://images.pexels.com/photos/36830932/pexels-photo-36830932.jpeg",
+    "page": "https://www.pexels.com/photo/smiling-african-students-inside-classroom-36830932/",
+    "source": "Pexels",
+    "titre": "Smiling African Students Inside Classroom",
+    "auteur": "Andy Coffie (kema)",
+    "licence": "Licence Pexels : usage libre, sans obligation de mention (https://www.pexels.com/license/)",
+    "alt": "Élèves africains souriants dans une salle de classe",
+    "ratio": "16/9",
+    "repli": "assets/images/repli.svg"
+  },
+  "professeur_classe": {
+    "url": "https://images.pexels.com/photos/5905919/pexels-photo-5905919.jpeg?auto=compress&cs=tinysrgb&h=627&fit=crop&w=1200",
+    "base": "https://images.pexels.com/photos/5905919/pexels-photo-5905919.jpeg",
+    "page": "https://www.pexels.com/photo/black-teacher-with-kids-in-modern-classroom-5905919/",
+    "source": "Pexels",
+    "titre": "Black teacher with kids in modern classroom",
+    "auteur": "Katerina Holmes",
+    "licence": "Licence Pexels : usage libre, sans obligation de mention (https://www.pexels.com/license/)",
+    "alt": "Professeure avec des élèves dans une salle de classe moderne",
+    "ratio": "16/9",
+    "repli": "assets/images/repli.svg"
+  },
+  "bibliotheque": {
+    "url": "https://images.pexels.com/photos/5940864/pexels-photo-5940864.jpeg?auto=compress&cs=tinysrgb&h=627&fit=crop&w=1200",
+    "base": "https://images.pexels.com/photos/5940864/pexels-photo-5940864.jpeg",
+    "page": "https://www.pexels.com/photo/smiling-black-male-student-with-books-in-library-5940864/",
+    "source": "Pexels",
+    "titre": "Smiling black male student with books in library",
+    "auteur": "Kampus Production",
+    "licence": "Licence Pexels : usage libre, sans obligation de mention (https://www.pexels.com/license/)",
+    "alt": "Étudiant souriant avec des livres dans une bibliothèque",
+    "ratio": "16/9",
+    "repli": "assets/images/repli.svg"
+  },
+  "revision_groupe": {
+    "url": "https://images.pexels.com/photos/5940713/pexels-photo-5940713.jpeg?auto=compress&cs=tinysrgb&h=627&fit=crop&w=1200",
+    "base": "https://images.pexels.com/photos/5940713/pexels-photo-5940713.jpeg",
+    "page": "https://www.pexels.com/photo/attentive-young-black-groupmates-using-laptop-while-preparing-for-exams-with-anonymous-teacher-5940713/",
+    "source": "Pexels",
+    "titre": "Attentive young black groupmates using laptop while preparing for exams",
+    "auteur": "Kampus Production",
+    "licence": "Licence Pexels : usage libre, sans obligation de mention (https://www.pexels.com/license/)",
+    "alt": "Étudiants révisant ensemble sur un ordinateur portable",
+    "ratio": "16/9",
+    "repli": "assets/images/repli.svg"
+  },
+  "etude_maison": {
+    "url": "https://images.pexels.com/photos/6437840/pexels-photo-6437840.jpeg?auto=compress&cs=tinysrgb&h=627&fit=crop&w=1200",
+    "base": "https://images.pexels.com/photos/6437840/pexels-photo-6437840.jpeg",
+    "page": "https://www.pexels.com/photo/concentrated-black-children-using-laptop-and-tablet-at-home-6437840/",
+    "source": "Pexels",
+    "titre": "Concentrated black children using laptop and tablet at home",
+    "auteur": "Marta Wave",
+    "licence": "Licence Pexels : usage libre, sans obligation de mention (https://www.pexels.com/license/)",
+    "alt": "Enfants concentrés sur un ordinateur et une tablette à la maison",
+    "ratio": "16/9",
+    "repli": "assets/images/repli.svg"
+  },
+  "ecole_batiment": {
+    "url": "https://images.pexels.com/photos/35305047/pexels-photo-35305047.jpeg?auto=compress&cs=tinysrgb&h=627&fit=crop&w=1200",
+    "base": "https://images.pexels.com/photos/35305047/pexels-photo-35305047.jpeg",
+    "page": "https://www.pexels.com/photo/african-students-posing-outdoors-at-school-35305047/",
+    "source": "Pexels",
+    "titre": "African students posing outdoors at school",
+    "auteur": "Speak Media Uganda",
+    "licence": "Licence Pexels : usage libre, sans obligation de mention (https://www.pexels.com/license/)",
+    "alt": "Élèves en uniforme devant un bâtiment scolaire en Afrique",
+    "ratio": "16/9",
+    "repli": "assets/images/repli.svg"
+  },
+  "campus": {
+    "url": "https://images.pexels.com/photos/19014974/pexels-photo-19014974.jpeg?auto=compress&cs=tinysrgb&h=627&fit=crop&w=1200",
+    "base": "https://images.pexels.com/photos/19014974/pexels-photo-19014974.jpeg",
+    "page": "https://www.pexels.com/photo/facade-of-the-university-of-pretoria-engineering-1-building-pretoria-south-africa-19014974/",
+    "source": "Pexels",
+    "titre": "Facade of the University of Pretoria Engineering 1 Building",
+    "auteur": "Bruce Taylor",
+    "licence": "Licence Pexels : usage libre, sans obligation de mention (https://www.pexels.com/license/)",
+    "alt": "Façade d'un bâtiment universitaire à Pretoria, Afrique du Sud",
+    "ratio": "16/9",
+    "repli": "assets/images/repli.svg"
+  }
+}

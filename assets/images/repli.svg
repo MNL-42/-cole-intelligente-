@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="Illustration de remplacement">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0E2A47"/><stop offset="1" stop-color="#06111F"/></linearGradient>
+    <linearGradient id="e" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00D6B5"/><stop offset="1" stop-color="#10B981"/></linearGradient>
+    <linearGradient id="o" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2D675"/><stop offset="1" stop-color="#C29B22"/></linearGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#g)"/>
+  <circle cx="520" cy="60" r="150" fill="#10B981" opacity=".07"/>
+  <circle cx="90" cy="320" r="120" fill="#D4AF37" opacity=".06"/>
+  <g transform="translate(240 90) scale(2.5)">
+    <path d="M4.5 36.5C14.5 33 23.8 34.6 30.8 39.8V60C24 55 14.6 54 4.5 57z" fill="url(#e)"/>
+    <path d="M59.500 36.500C49.500 33 40.200 34.600 33.200 39.800V60C40 55 49.400 54 59.500 57z" fill="url(#e)"/>
+    <path d="M17 18v11.500c4 3.300 9.200 4.800 15 4.800s11-1.500 15-4.800V18l-15 7z" fill="url(#o)"/>
+    <path d="M32 3.500 61 15 32 26.500 3 15z" fill="url(#o)"/>
+  </g>
+</svg>
