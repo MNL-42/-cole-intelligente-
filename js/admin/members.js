@@ -29,14 +29,14 @@ export async function members(ctx) {
     if (f.tab === 'pending') list = list.filter((r) => r.status === 'pending'); else if (f.tab === 'suspended') list = list.filter((r) => r.status === 'suspended'); else if (f.tab !== 'all') list = list.filter((r) => r.role === f.tab && r.status !== 'pending');
     if (f.term) list = list.filter((r) => (r.profiles?.full_name || '').toLowerCase().includes(f.term) || (r.email || '').toLowerCase().includes(f.term));
     const nPend = rows.filter((r) => r.status === 'pending').length;
-    mount(ctx.el.querySelector('#rows'), list.length ? html`<div class="card"><div class="list">${list.map((r) => html`<div class="item" style="flex-wrap:wrap" data-id="${r.id}">${avatar(r.profiles, '')}<span class="grow"><strong>${r.profiles?.full_name || 'Sans nom'}</strong><span>${roleLabel(r.role)}${r.email ? ` · ${r.email}` : ''}${r.profiles?.phone ? ` · ${r.profiles.phone}` : ''}${r.role === 'student' && codes.get(r.user_id) ? ` · code ${codes.get(r.user_id)}` : ''}</span>${r.note ? html`<span class="clamp2">« ${r.note} »</span>` : ''}</span>${badge(STATUS[r.status][0], STATUS[r.status][1])}
+    mount(ctx.el.querySelector('#rows'), list.length ? html`${f.tab === 'pending' && list.length > 1 ? html`<button class="btn primary block" id="all">${ic('check-check')}Tout accepter (${list.length})</button>` : ''}<div class="card"><div class="list">${list.map((r) => html`<div class="item" style="flex-wrap:wrap" data-id="${r.id}">${avatar(r.profiles, '')}<span class="grow"><strong>${r.profiles?.full_name || 'Sans nom'}</strong><span>${roleLabel(r.role)}${r.email ? ` · ${r.email}` : ''}${r.profiles?.phone ? ` · ${r.profiles.phone}` : ''}${r.role === 'student' && codes.get(r.user_id) ? ` · code ${codes.get(r.user_id)}` : ''}</span>${r.note ? html`<span class="clamp2">« ${r.note} »</span>` : ''}</span>${badge(STATUS[r.status][0], STATUS[r.status][1])}
       ${r.role === 'school_admin' ? '' : html`<div class="row wrap" style="flex-basis:100%;justify-content:flex-end">${r.status === 'pending' ? html`<button class="btn small primary" data-act="ok">${ic('check')}Accepter</button><button class="btn small outline-danger" data-act="no">Refuser</button>` : ''}
         ${r.status === 'active' && (r.role === 'student' || r.role === 'teacher') ? html`<button class="btn small" data-act="assign">${ic('graduation-cap')}${r.role === 'student' ? 'Classe' : 'Classes et matières'}</button>` : ''}
         ${r.status === 'active' ? html`<button class="btn small" data-act="stop">Suspendre</button>` : ''}${r.status === 'suspended' ? html`<button class="btn small" data-act="ok">Réactiver</button>` : ''}</div>`}</div>`)}</div></div>`
       : empty('users', f.tab === 'pending' ? 'Aucune inscription en attente' : 'Aucun membre', f.tab === 'pending' ? 'Les nouvelles demandes apparaîtront ici.' : 'Aucun résultat.'));
     ctx.el.querySelectorAll('[data-tab]').forEach((b) => { b.setAttribute('aria-pressed', String(b.dataset.tab === f.tab)); if (b.dataset.tab === 'pending') b.querySelector('.n').textContent = nPend ? ` ${nPend}` : ''; });
   };
-  mount(ctx.el, html`<div class="page narrow"><h1>Membres</h1><p class="muted">Les personnes s’inscrivent en choisissant votre école, puis attendent votre validation.</p>
+  mount(ctx.el, html`<div class="page narrow"><h1>Membres</h1><p class="muted">Élèves et parents entrent directement. Validez ici les professeurs d’un clic.</p>
     <div class="input-icon">${ic('search')}<input class="input" id="s" type="search" placeholder="Rechercher un nom ou un e-mail…" aria-label="Rechercher un membre"></div>
     <div class="chips">${[['pending', 'À valider'], ['all', 'Tous'], ['student', 'Élèves'], ['teacher', 'Professeurs'], ['parent', 'Parents'], ['suspended', 'Suspendus']].map(([k, l]) => html`<button class="chip" data-tab="${k}">${l}<span class="n"></span></button>`)}</div><div id="rows"></div></div>`);
   draw();
@@ -44,6 +44,11 @@ export async function members(ctx) {
   ctx.el.querySelector('#s').addEventListener('input', debounce((e) => { f.term = e.target.value.trim().toLowerCase(); draw(); }, 150));
   ctx.el.querySelector('.chips').addEventListener('click', (e) => { const b = e.target.closest('[data-tab]'); if (b) { f.tab = b.dataset.tab; draw(); } });
   ctx.el.querySelector('#rows').addEventListener('click', async (e) => {
+    const all = e.target.closest('#all');
+    if (all) return busy(all, async () => {
+      const { error } = await db.from('school_members').update({ status: 'active' }).eq('school_id', schoolId()).eq('status', 'pending');
+      if (error) return toast(friendly(error), 'bad'); toast('Tout le monde est accepté.', 'ok'); reload();
+    });
     const b = e.target.closest('[data-act]'); if (!b) return; const r = rows.find((x) => x.id === b.closest('[data-id]').dataset.id); const act = b.dataset.act;
     if (act === 'assign') return assign(r);
     if (act === 'no' && !(await confirmBox({ title: 'Refuser cette inscription ?', text: `${r.profiles?.full_name || 'Cette personne'} devra refaire sa demande.`, ok: 'Refuser', danger: true }))) return;

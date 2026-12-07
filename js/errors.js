@@ -34,6 +34,10 @@ export function friendly(e, fallback = 'Une erreur est survenue. Réessayez dans
   if (isNetworkError(e)) return 'Pas de connexion pour le moment. Vos données sont conservées, réessayez quand le réseau revient.';
   if (/Invalid login credentials/i.test(raw)) return 'Adresse e-mail ou mot de passe incorrect.';
   if (/Email not confirmed/i.test(raw)) return 'Confirmez d’abord votre adresse e-mail grâce au lien reçu dans votre messagerie.';
+  if (/email_invalide/.test(raw)) return 'Cette adresse e-mail n’est pas valide.';
+  if (/mot_de_passe_invalide/.test(raw)) return 'Le mot de passe doit contenir au moins 8 caractères.';
+  if (/nom_invalide/.test(raw)) return 'Saisissez votre nom complet.';
+  if (/creation_impossible/.test(raw)) return 'Le compte n’a pas pu être créé. Réessayez dans un instant.';
   if (/already registered|already been registered|user_already_exists/i.test(raw)) return 'Un compte existe déjà avec cette adresse. Connectez-vous.';
   if (/password.*(short|least|weak)|weak_password/i.test(raw)) return 'Mot de passe trop faible : utilisez au moins 8 caractères.';
   if (/rate limit|too many|over_email_send_rate_limit|429/i.test(raw) || code === 429) return 'Trop d’essais en peu de temps. Patientez une minute puis réessayez.';

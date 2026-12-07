@@ -3,33 +3,34 @@
 Plateforme éducative multi-établissements (République démocratique du Congo), en PWA.
 *Une école plus proche de vous, partout en RDC.*
 
-> **Chantier en cours : ne pas activer la publication (GitHub Pages) pour le moment.**
-> La base de données est terminée et testée. L'application est écrite en partie et n'a pas encore été essayée dans un navigateur.
+Application en ligne : https://mnl-42.github.io/-cole-intelligente-/
 
-## État d'avancement
+## Fonctionnement
 
-| Élément | État |
-|---|---|
-| Base de données Supabase (31 tables, règles RLS, actions automatiques, stockage privé, temps réel) | Terminée. Test de sécurité : 70 vérifications sur 70 réussies. |
-| Socle de l'application (connexion, inscription, choix de l'école, navigation, thèmes, hors connexion, envois en attente) | Écrit, pas encore essayé dans un navigateur |
-| Accueil élève, cours, leçons, éditeur de cours, bibliothèque (lecteur PDF, favoris, hors connexion), profil | Écrit, pas encore essayé |
-| SOS et messagerie | Écrit, pas encore essayé |
-| Devoirs, quiz, résultats, emploi du temps, annonces | **À écrire** |
-| Espaces professeur, parent, administration de l'école, super administration | **À écrire** |
-| `sw.js` (fonctionnement hors connexion de l'application) | **À écrire** |
-
-Les pages marquées « à écrire » affichent un message d'erreur tant qu'elles n'existent pas.
+- **Inscription immédiate** : un nom, un e-mail, un mot de passe, et le compte est enregistré dans le cloud et connecté. Pas de confirmation par e-mail.
+- **Élèves et parents** entrent tout de suite dans l'établissement choisi.
+- **Professeurs** : la direction valide l'accès d'un clic (ou « Tout accepter »), car un professeur voit les membres de l'école.
+- **Direction** : l'établissement est créé et actif dès l'inscription. La plateforme peut le suspendre.
+- Classes, matières, élèves, devoirs, quiz, notes, annonces, messages, SOS et bibliothèque sont gérés par établissement. Hors connexion, les envois restent « en attente » jusqu'à confirmation du serveur.
 
 ## Contenu du dépôt
 
 | Dossier | Rôle |
 |---|---|
-| `supabase/migrations/` | Base de données : tables, règles de sécurité par école (RLS), actions automatiques, stockage et temps réel. À appliquer dans l'ordre des numéros. |
-| `supabase/tests/securite.sql` | Test d'étanchéité entre écoles et entre rôles. Il se termine volontairement par une erreur `RESULTATS`, qui annule toutes les données d'essai. |
-| `index.html`, `manifest.json`, `config.js` | Point d'entrée de la PWA. `config.js` ne contient que la clé publique Supabase. |
+| `supabase/migrations/` | Base de données (0001 à 0005) : tables, règles de sécurité par école (RLS), actions automatiques, stockage, temps réel, inscription immédiate. À appliquer dans l'ordre. |
+| `supabase/functions/inscription/` | Fonction serveur qui crée le compte (clé de service uniquement côté Supabase, jamais dans le navigateur). |
+| `supabase/tests/securite.sql` | Test d'étanchéité entre écoles et entre rôles. Il se termine volontairement par une erreur `RESULTATS`, qui annule les données d'essai. |
+| `index.html`, `manifest.json`, `config.js`, `sw.js` | Point d'entrée de la PWA. `config.js` ne contient que la clé publique Supabase. |
 | `css/`, `js/`, `assets/`, `vendor/` | Interface, scripts, icônes, polices et bibliothèques (sans étape de compilation). |
+| `tools/gen-sw.py` | Régénère la liste des fichiers de `sw.js` : `python3 tools/gen-sw.py` après tout ajout de fichier. |
 
 ## Sécurité
 
-- Aucune clé secrète n'est dans ce dépôt : seule la clé publique (« publishable ») de Supabase est utilisée dans le navigateur.
+- Aucune clé secrète dans ce dépôt : seule la clé publique (« publishable ») de Supabase est utilisée dans le navigateur.
 - La protection des données repose sur les règles RLS de la base, jamais sur le JavaScript de l'interface.
+- Une école n'accède pas aux données d'une autre ; un parent ne voit que ses enfants ; l'espace plateforme est réservé aux administrateurs de la plateforme.
+
+## À savoir
+
+- Compte « super administrateur » : à ajouter dans la table `platform_admins` (une ligne par e-mail/compte).
+- Pour les e-mails de réinitialisation de mot de passe : dans Supabase > Authentication > URL, mettre l'adresse de l'application ci-dessus.

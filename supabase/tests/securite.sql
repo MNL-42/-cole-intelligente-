@@ -20,9 +20,14 @@ begin
   -- Inscription des écoles
   perform set_config('role', 'authenticated', true), set_config('request.jwt.claims', json_build_object('sub', adma)::text, true);
   a := public.request_school('Institut Test A', 'Kinshasa');
-  begin insert into public.classes (school_id, name) values (a, 'trop tôt'); ko := ko || 'école en attente peut écrire'::text; exception when others then ok := ok + 1; end;
+  select status into st from public.schools where id = a;
+  if st = 'active' then ok := ok + 1; else ko := ko || 'école créée non active'::text; end if;
+  perform set_config('request.jwt.claims', json_build_object('sub', sup)::text, true);
+  update public.schools set status = 'suspended' where id = a;
+  perform set_config('request.jwt.claims', json_build_object('sub', adma)::text, true);
+  begin insert into public.classes (school_id, name) values (a, 'trop tôt'); ko := ko || 'école suspendue peut écrire'::text; exception when others then ok := ok + 1; end;
   update public.schools set status = 'active' where id = a; select status into st from public.schools where id = a;
-  if st = 'pending' then ok := ok + 1; else ko := ko || 'auto-validation de son école'::text; end if;
+  if st = 'suspended' then ok := ok + 1; else ko := ko || 'auto-réactivation de son école'::text; end if;
   perform set_config('request.jwt.claims', json_build_object('sub', admb)::text, true);
   b := public.request_school('Collège Test B', 'Lubumbashi');
   perform set_config('request.jwt.claims', json_build_object('sub', sup)::text, true);
@@ -36,7 +41,7 @@ begin
   end loop;
   perform set_config('request.jwt.claims', json_build_object('sub', ext)::text, true);
   begin insert into public.school_members (school_id, user_id, role, status) values (a, ext, 'school_admin', 'active'); ko := ko || 'auto-nomination administrateur'::text; exception when others then ok := ok + 1; end;
-  begin insert into public.school_members (school_id, user_id, role, status) values (a, ext, 'student', 'active'); ko := ko || 'auto-activation'::text; exception when others then ok := ok + 1; end;
+  begin insert into public.school_members (school_id, user_id, role, status) values (a, ext, 'teacher', 'active'); ko := ko || 'auto-activation professeur'::text; exception when others then ok := ok + 1; end;
   begin insert into public.platform_admins (user_id) values (ext); ko := ko || 'auto super admin'::text; exception when others then ok := ok + 1; end;
   perform set_config('request.jwt.claims', json_build_object('sub', el)::text, true);
   update public.school_members set status = 'active' where user_id = el; get diagnostics n = row_count; if n = 0 then ok := ok + 1; else ko := ko || 'élève s''active seul'::text; end if;

@@ -41,8 +41,6 @@ export async function login(ctx) {
     ${brand()}
     <div class="hero-photo" style="aspect-ratio:21/9">${photo('ecole_batiment', { w: 640, ratio: 21 / 9 })}</div>
     <form class="form card" id="f" novalidate>
-      <div class="field"><label for="ecole">Choisir votre établissement</label>
-        <div class="input-icon">${ic('school')}<select class="input" id="ecole" name="ecole"><option value="">Chargement…</option></select></div></div>
       <div class="field"><label for="email">Adresse e-mail</label><div class="input-icon">${ic('mail')}<input class="input" id="email" name="email" type="email" autocomplete="email" inputmode="email" required></div></div>
       ${pwField()}
       <button class="btn primary block" type="submit">Se connecter</button>
@@ -51,7 +49,6 @@ export async function login(ctx) {
     <p class="center muted">Pas encore de compte ? <a href="#/inscription"><b>S’inscrire</b></a></p>
     <p class="slogan"><b>Une école plus proche de vous, partout en RDC.</b></p>`));
   const f = ctx.el.querySelector('#f'); bindEye(f);
-  fillSchools(f.elements.ecole, store.get('ei.ecole'), 'Choisir votre établissement (facultatif)');
   f.addEventListener('submit', async (e) => {
     e.preventDefault(); clearErrors(f);
     const d = formData(f);
@@ -59,7 +56,6 @@ export async function login(ctx) {
     if (!d.password) return setFieldError(f, 'password', 'Saisissez votre mot de passe.');
     await busy(f.querySelector('[type=submit]'), async () => {
       try {
-        store.set('ei.ecole', d.ecole || null);
         await A.signIn(d.email, d.password);
       } catch (err) {
         if (/not confirmed/i.test(err.message || '')) { go(`/verifier-email?e=${encodeURIComponent(d.email)}`); return; }
@@ -92,7 +88,9 @@ export async function signup(ctx) {
       <div class="field"><span class="label">Vous êtes</span>
         <div class="grid c2" role="radiogroup">${roles.map(([v, l, i], k) => html`<label class="option" style="cursor:pointer;min-height:48px"><input type="radio" name="role" value="${v}" ${k === 0 ? raw('checked') : ''} style="accent-color:var(--accent)">${ic(i)}<span>${l}</span></label>`)}</div></div>
       <div class="field" id="schoolbox"><label for="ecole">Votre établissement</label><div class="input-icon">${ic('school')}<select class="input" id="ecole" name="ecole"><option value="">Chargement…</option></select></div>
-        <span class="hint" id="schoolhint">Votre inscription sera validée par l’administration de l’établissement.</span></div>
+        <span class="hint" id="schoolhint">Vous entrez tout de suite dans l’établissement.</span></div>
+      <div id="newbox" hidden><div class="field"><label for="sname">Nom de votre établissement</label><div class="input-icon">${ic('landmark')}<input class="input" id="sname" name="sname" maxlength="120" placeholder="Ex. Institut Lumumba"></div></div>
+        <div class="field"><label for="scity">Ville</label><div class="input-icon">${ic('map-pin')}<input class="input" id="scity" name="scity" maxlength="80" placeholder="Ex. Kinshasa"></div></div></div>
       <button class="btn primary block" type="submit">Créer mon compte</button>
     </form>
     <p class="center muted">Déjà un compte ? <a href="#/connexion"><b>Se connecter</b></a></p>`));
@@ -100,7 +98,7 @@ export async function signup(ctx) {
   const sel = f.elements.ecole;
   fillSchools(sel, store.get('ei.ecole'), 'Choisir votre établissement');
   sel.addEventListener('schools', () => { if (sel.dataset.count === '0') f.querySelector('#schoolhint').textContent = 'Aucun établissement n’est ouvert pour l’instant. Si vous le dirigez, choisissez « Direction » pour l’inscrire.'; });
-  const toggle = () => { const r = f.elements.role.value; f.querySelector('#schoolbox').hidden = r === 'school_admin'; };
+  const toggle = () => { const r = f.elements.role.value; f.querySelector('#schoolbox').hidden = r === 'school_admin'; f.querySelector('#newbox').hidden = r !== 'school_admin'; f.querySelector('#schoolhint').textContent = r === 'teacher' ? 'La direction de l’établissement valide votre accès d’un simple clic.' : 'Vous entrez tout de suite dans l’établissement.'; };
   f.querySelectorAll('[name=role]').forEach((r) => r.addEventListener('change', toggle));
   f.addEventListener('submit', async (e) => {
     e.preventDefault(); clearErrors(f);
@@ -109,10 +107,11 @@ export async function signup(ctx) {
     if (!email_ok(d.email)) { setFieldError(f, 'email', 'Saisissez une adresse e-mail valide.'); bad = true; }
     if ((d.password || '').length < 8) { setFieldError(f, 'password', 'Au moins 8 caractères.'); bad = true; }
     if (d.role !== 'school_admin' && !d.ecole) { setFieldError(f, 'ecole', 'Choisissez votre établissement.'); bad = true; }
+    if (d.role === 'school_admin' && (d.sname || '').length < 2) { setFieldError(f, 'sname', 'Saisissez le nom de l’établissement.'); bad = true; }
     if (bad) return;
     await busy(f.querySelector('[type=submit]'), async () => {
       try {
-        store.set('ei.intent', JSON.stringify(d.role === 'school_admin' ? { newSchool: true } : { school: d.ecole, role: d.role }));
+        store.set('ei.intent', JSON.stringify(d.role === 'school_admin' ? { newSchool: { name: d.sname, city: d.scity } } : { school: d.ecole, role: d.role }));
         if (d.ecole) store.set('ei.ecole', d.ecole);
         const { needsConfirmation } = await A.signUp({ email: d.email, password: d.password, full_name: d.nom });
         if (needsConfirmation) go(`/verifier-email?e=${encodeURIComponent(d.email)}`);
@@ -178,7 +177,7 @@ export async function join(ctx) {
     <form class="form card" id="f" novalidate>
       <div class="field"><label for="ecole">Établissement</label><div class="input-icon">${ic('school')}<select class="input" id="ecole" name="ecole"><option value="">Chargement…</option></select></div></div>
       <div class="field"><span class="label">Vous êtes</span><div class="grid c2">${roles.map(([v, l, i], k) => html`<label class="option" style="cursor:pointer;min-height:48px"><input type="radio" name="role" value="${v}" ${k === 0 ? raw('checked') : ''} style="accent-color:var(--accent)">${ic(i)}<span>${l}</span></label>`)}</div></div>
-      <button class="btn primary block" type="submit">Envoyer ma demande</button>
+      <button class="btn primary block" type="submit">Continuer</button>
     </form>
     <a class="btn block" href="#/nouvelle-ecole">${ic('landmark')}Je dirige un établissement : l’inscrire</a>
     <button class="btn ghost block" id="out">Se déconnecter</button>`));
@@ -190,7 +189,7 @@ export async function join(ctx) {
     e.preventDefault(); clearErrors(f); const d = formData(f);
     if (!d.ecole) return setFieldError(f, 'ecole', 'Choisissez votre établissement.');
     await busy(f.querySelector('[type=submit]'), async () => {
-      try { await A.requestJoin(d.ecole, d.role); toast('Demande envoyée.', 'ok'); go('/attente'); } catch (err) { toast(friendly(err), 'bad'); }
+      try { await A.requestJoin(d.ecole, d.role); toast(d.role === 'teacher' ? 'Demande envoyée à la direction.' : 'Bienvenue !', 'ok'); go(d.role === 'teacher' ? '/attente' : '/accueil'); } catch (err) { toast(friendly(err), 'bad'); }
     });
   });
 }
@@ -198,17 +197,17 @@ export async function join(ctx) {
 export function newSchool(ctx) {
   mount(ctx.el, wrap(html`${brand('Inscrire mon établissement')}
     <form class="form card" id="f" novalidate>
-      <p class="muted">Votre établissement sera examiné par l’équipe de la plateforme. Dès sa validation, vous pourrez créer vos classes, vos matières et accepter vos élèves et professeurs.</p>
+      <p class="muted">Votre établissement est créé tout de suite. Vous pourrez ensuite ajouter vos classes et vos matières, et valider vos professeurs.</p>
       <div class="field"><label for="name">Nom de l’établissement</label><div class="input-icon">${ic('school')}<input class="input" id="name" name="name" required maxlength="120" placeholder="Ex. Institut Lumumba"></div></div>
       <div class="field"><label for="city">Ville</label><div class="input-icon">${ic('map-pin')}<input class="input" id="city" name="city" maxlength="80" placeholder="Ex. Kinshasa"></div></div>
-      <button class="btn primary block" type="submit">Envoyer pour validation</button>
+      <button class="btn primary block" type="submit">Créer mon établissement</button>
     </form><a class="btn ghost block" href="#/rejoindre">Retour</a>`));
   const f = ctx.el.querySelector('#f');
   f.addEventListener('submit', async (e) => {
     e.preventDefault(); clearErrors(f); const d = formData(f);
     if (d.name.length < 2) return setFieldError(f, 'name', 'Saisissez le nom de l’établissement.');
     await busy(f.querySelector('[type=submit]'), async () => {
-      try { await A.requestSchool(d.name, d.city); store.set('ei.intent', null); await A.refreshMembers(); await A.loadContext(); toast('Établissement envoyé pour validation.', 'ok'); go('/ecole-attente'); } catch (err) { toast(friendly(err), 'bad'); }
+      try { await A.requestSchool(d.name, d.city); store.set('ei.intent', null); await A.refreshMembers(); await A.loadContext(); toast('Établissement créé.', 'ok'); go('/accueil'); } catch (err) { toast(friendly(err), 'bad'); }
     });
   });
 }
@@ -221,7 +220,7 @@ export async function waiting(ctx) {
       <div class="card col">
         <span class="icobox c-or" style="width:60px;height:60px;margin:0 auto">${ic('clock')}</span>
         <h2 class="center">En attente de validation</h2>
-        <p class="muted center">L’administration de l’établissement doit accepter votre demande. Vous serez prévenu(e) dès que c’est fait ; cette page se met à jour toute seule.</p>
+        <p class="muted center">La direction de l’établissement doit valider votre accès (un clic). Vous serez prévenu(e) dès que c’est fait ; cette page se met à jour toute seule.</p>
         <div class="list">${mine.map((m) => html`<div class="item"><span class="icobox s">${ic('school')}</span><span class="grow"><strong>${m.schools?.name}</strong><span>${roleLabel(m.role)} · demandé ${dRel(m.created_at)}</span></span><button class="btn small" data-cancel="${m.id}">Annuler</button></div>`)}</div>
       </div>
       <button class="btn block" id="refresh">${ic('refresh-cw')}Actualiser</button>
@@ -237,8 +236,8 @@ export async function waiting(ctx) {
     if (A.active().length) { toast('Votre inscription est acceptée.', 'ok'); go('/accueil'); } else draw();
   };
   draw();
-  const timer = setInterval(check, 20000);
-  const off = live('school_members', `user_id=eq.${S.user.id}`, check, { poll: 20000 });
+  const timer = setInterval(check, 6000);
+  const off = live('school_members', `user_id=eq.${S.user.id}`, check, { poll: 6000 });
   ctx.onLeave(() => { clearInterval(timer); off(); });
 }
 
