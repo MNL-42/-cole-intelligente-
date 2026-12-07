@@ -10,7 +10,9 @@ import { html, ic, mount, toast } from './ui.js';
 import { registerOutboxHandlers } from './outbox.js';
 import * as local from './offline.js';
 import { initDisplay } from './display.js';
+import { initAvatars } from './avatars.js';
 initDisplay();
+initAvatars();
 
 const PUBLIC = ['/bienvenue', '/connexion', '/inscription', '/mot-de-passe', '/verifier-email'];
 const NO_SCHOOL = ['/rejoindre', '/nouvelle-ecole', '/attente', '/profil'];

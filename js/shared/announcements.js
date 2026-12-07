@@ -15,7 +15,7 @@ export async function list(ctx) {
   top({ title: 'Annonces' });
   mount(ctx.el, html`<div class="page narrow">${skeleton(3)}</div>`);
   const canPost = role() === 'school_admin' || role() === 'teacher';
-  const load = () => D.q('announces', () => db.from('announcements').select('*, classes(name), author:profiles!announcements_author_profile(full_name)').eq('school_id', schoolId()).order('created_at', { ascending: false }).limit(80));
+  const load = () => D.q('announces', () => db.from('announcements').select('*, classes(name), author:profiles!announcements_author_profile(full_name, avatar_path)').eq('school_id', schoolId()).order('created_at', { ascending: false }).limit(80));
   let rows; try { rows = await load(); } catch (e) { return mount(ctx.el, html`<div class="page narrow">${empty('megaphone', 'Annonces indisponibles', friendly(e), html`<button class="btn primary" onclick="location.reload()">Réessayer</button>`)}</div>`); }
   if (!ctx.alive()) return;
   const draw = () => {

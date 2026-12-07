@@ -12,7 +12,7 @@ async function load() {
   const me = S.user.id;
   const [links, sos, subs, tt] = await Promise.all([
     D.teacherLinks(me),
-    D.q('t-sos', () => db.from('sos_requests').select('id, description, status, updated_at, subjects(name), classes(name), student:profiles!sos_student_profile(full_name)').eq('teacher_id', me).neq('status', 'resolved').order('updated_at', { ascending: false }).limit(20)),
+    D.q('t-sos', () => db.from('sos_requests').select('id, description, status, updated_at, subjects(name), classes(name), student:profiles!sos_student_profile(full_name, avatar_path)').eq('teacher_id', me).neq('status', 'resolved').order('updated_at', { ascending: false }).limit(20)),
     D.q('t-subs', () => db.from('submissions').select('assignment_id, student_id, submitted_at, assignments!inner(id,title,teacher_id,classes(name))').not('submitted_at', 'is', null).is('graded_at', null).eq('assignments.teacher_id', me).limit(100)),
     D.q('t-tt', () => db.from('timetables').select('*, subjects(name), classes(name)').eq('teacher_id', me).eq('weekday', D.weekday()).order('start_time')),
   ]);

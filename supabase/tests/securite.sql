@@ -8,10 +8,10 @@ declare
   el uuid := gen_random_uuid(); el2 uuid := gen_random_uuid(); elb uuid := gen_random_uuid();
   par uuid := gen_random_uuid(); ext uuid := gen_random_uuid();
   a uuid; b uuid; c6 uuid; c5 uuid; cb uuid; math uuid; mathb uuid; crs uuid; brouillon uuid;
-  sos uuid; conv uuid; dev uuid; qz uuid; q1 uuid; q2 uuid; att public.quiz_attempts; code text;
+  sos uuid; conv uuid; dev uuid; qz uuid; q1 uuid; q2 uuid; att public.quiz_attempts; code text; nv uuid := gen_random_uuid(); mid uuid; txt text;
   n int; ok int := 0; ko text[] := '{}'; u uuid; v numeric; st text;
 begin
-  foreach u in array array[sup, adma, admb, prof, profb, el, el2, elb, par, ext] loop
+  foreach u in array array[sup, adma, admb, prof, profb, el, el2, elb, par, ext, nv] loop
     insert into auth.users (id, email, raw_user_meta_data) values (u, u::text || '@test.invalid', jsonb_build_object('full_name', 'Test ' || left(u::text, 4)));
   end loop;
   select count(*) into n from public.profiles where id in (sup, adma, el); if n = 3 then ok := ok + 1; else ko := ko || 'profils créés'::text; end if;
@@ -190,6 +190,38 @@ begin
   select (select count(*) from storage.objects) + (select count(*) from public.resources) + (select count(*) from public.messages)
        + (select count(*) from public.assignments) + (select count(*) from public.quizzes) + (select count(*) from public.announcements) into n;
   if n = 0 then ok := ok + 1; else ko := ko || ('élève B voit des données A ' || n); end if;
+
+  -- Plusieurs administrateurs : seul le fondateur nomme et retire
+  perform set_config('role', 'authenticated', true), set_config('request.jwt.claims', json_build_object('sub', adma)::text, true);
+  select id into mid from public.school_members where school_id = a and user_id = prof;
+  perform public.set_member_role(mid, 'school_admin');
+  select role into st from public.school_members where id = mid; if st = 'school_admin' then ok := ok + 1; else ko := ko || 'fondateur ne nomme pas un administrateur'::text; end if;
+  perform set_config('request.jwt.claims', json_build_object('sub', prof)::text, true);
+  begin insert into public.classes (school_id, name) values (a, 'Créée par le second administrateur'); ok := ok + 1; exception when others then ko := ko || 'second administrateur ne gère pas l’école'::text; end;
+  begin perform public.add_school_admin(a, nv::text || '@test.invalid'); ko := ko || 'un administrateur non fondateur en nomme un autre'::text; exception when others then ok := ok + 1; end;
+  begin perform public.set_member_role((select id from public.school_members where school_id = a and user_id = adma), 'teacher'); ko := ko || 'le fondateur est rétrogradé'::text; exception when others then ok := ok + 1; end;
+  begin update public.school_members set role = 'school_admin' where school_id = a and user_id = el; get diagnostics n = row_count; if n = 0 then ok := ok + 1; else ko := ko || 'promotion directe par un administrateur'::text; end if; exception when others then ok := ok + 1; end;
+  perform set_config('request.jwt.claims', json_build_object('sub', el)::text, true);
+  begin perform public.set_member_role(mid, 'teacher'); ko := ko || 'un élève change un rôle'::text; exception when others then ok := ok + 1; end;
+  perform set_config('request.jwt.claims', json_build_object('sub', adma)::text, true);
+  perform public.add_school_admin(a, nv::text || '@test.invalid');
+  select role into st from public.school_members where school_id = a and user_id = nv; if st = 'school_admin' then ok := ok + 1; else ko := ko || 'ajout d’administrateur par e-mail'::text; end if;
+  begin perform public.add_school_admin(a, el::text || '@test.invalid'); ko := ko || 'un élève devient administrateur'::text; exception when others then ok := ok + 1; end;
+  begin perform public.add_school_admin(a, 'inconnu@test.invalid'); ko := ko || 'compte inexistant accepté'::text; exception when others then ok := ok + 1; end;
+  perform set_config('request.jwt.claims', json_build_object('sub', admb)::text, true);
+  begin perform public.set_member_role(mid, 'teacher'); ko := ko || 'le fondateur d’une autre école change un rôle'::text; exception when others then ok := ok + 1; end;
+  perform set_config('request.jwt.claims', json_build_object('sub', adma)::text, true);
+  perform public.set_member_role(mid, 'teacher');
+  select role into st from public.school_members where id = mid; if st = 'teacher' then ok := ok + 1; else ko := ko || 'retrait du rôle administrateur'::text; end if;
+
+  -- Messages : l'interlocuteur affiche son rôle, la notification aussi
+  perform set_config('request.jwt.claims', json_build_object('sub', prof)::text, true);
+  select detail into txt from public.conversation_peers(a) where conversation_id = conv; if txt like 'Élève%' then ok := ok + 1; else ko := ko || ('rôle élève non affiché ' || coalesce(txt, 'vide'))::text; end if;
+  select title into txt from public.notifications where user_id = prof and kind = 'message' order by created_at desc limit 1; if txt like '%(Élève)' then ok := ok + 1; else ko := ko || ('notification sans rôle ' || coalesce(txt, 'vide'))::text; end if;
+  perform set_config('request.jwt.claims', json_build_object('sub', el)::text, true);
+  select detail into txt from public.conversation_peers(a) where conversation_id = conv; if txt like 'Professeur%' then ok := ok + 1; else ko := ko || ('rôle professeur non affiché ' || coalesce(txt, 'vide'))::text; end if;
+  perform set_config('request.jwt.claims', json_build_object('sub', elb)::text, true);
+  select count(*) into n from public.conversation_peers(a); if n = 0 then ok := ok + 1; else ko := ko || 'interlocuteurs d’une autre école visibles'::text; end if;
 
   -- Annonces, super administration, journaux
   perform set_config('request.jwt.claims', json_build_object('sub', adma)::text, true);

@@ -13,7 +13,7 @@ import { thread as chatThread } from './chat.js';
 
 export const STATUS = { pending: ['En attente', 'warn'], in_progress: ['En cours', 'info'], resolved: ['Résolue', 'ok'] };
 const sBadge = (s) => badge(STATUS[s]?.[0] || s, STATUS[s]?.[1] || '');
-const SEL = '*, subjects(name,color), classes(name), student:profiles!sos_student_profile(full_name), teacher:profiles!sos_teacher_profile(full_name)';
+const SEL = '*, subjects(name,color), classes(name), student:profiles!sos_student_profile(full_name, avatar_path), teacher:profiles!sos_teacher_profile(full_name, avatar_path)';
 
 export async function home(ctx) {
   top({ title: 'SOS' });

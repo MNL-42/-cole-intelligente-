@@ -24,7 +24,7 @@ export async function myClasses() {
   return classes();
 }
 export const teacherLinks = (teacher) => q(`links:${teacher || 'all'}`, () => {
-  let b = db.from('teacher_assignments').select('*, classes(id,name,level), subjects(id,name,color), profiles!teacher_assignments_teacher_profile(full_name)').eq('school_id', schoolId());
+  let b = db.from('teacher_assignments').select('*, classes(id,name,level), subjects(id,name,color), profiles!teacher_assignments_teacher_profile(full_name, avatar_path)').eq('school_id', schoolId());
   if (teacher) b = b.eq('teacher_id', teacher);
   return b;
 });
@@ -49,4 +49,4 @@ export async function pairs() {
   return links.map((l) => ({ id: l.id, class_id: l.class_id, subject_id: l.subject_id, teacher_id: l.teacher_id, label: `${l.subjects?.name} — ${l.classes?.name}${role() === 'school_admin' ? ` (${l.profiles?.full_name || ''})` : ''}` }));
 }
 // Élèves d'une classe (avec nom).
-export const classStudents = (classId) => q(`cstud:${classId}`, () => db.from('class_members').select('student_id, profiles!class_members_student_profile(full_name)').eq('class_id', classId).eq('school_id', schoolId()));
+export const classStudents = (classId) => q(`cstud:${classId}`, () => db.from('class_members').select('student_id, profiles!class_members_student_profile(full_name, avatar_path)').eq('class_id', classId).eq('school_id', schoolId()));

@@ -11,16 +11,19 @@ import { live } from '../live.js';
 import { thread as chatThread } from './chat.js';
 
 const other = (c) => (c.member_a === S.user.id ? c.b : c.a);
+const ROLE = { parent: ['Parent', 'gold'], student: ['Élève', 'info'], teacher: ['Professeur', 'ok'], school_admin: ['Administration', 'warn'] };
+const roleBadge = (peer) => (peer ? badge(ROLE[peer.role]?.[0] || peer.role, ROLE[peer.role]?.[1] || '') : '');
+const loadPeers = async () => { try { return (await D.q('convs-peers', () => db.rpc('conversation_peers', { school: schoolId() }))) || []; } catch { return []; } };
 const otherId = (c) => (c.member_a === S.user.id ? c.member_b : c.member_a);
 
 export async function list(ctx) {
   top({ title: 'Messages' });
   mount(ctx.el, html`<div class="page narrow">${skeleton(4)}</div>`);
-  let convs = []; let last = new Map(); let unread = new Map();
+  let convs = []; let last = new Map(); let unread = new Map(); let peers = new Map();
   const load = async () => {
-    convs = await D.q('convs', () => db.from('conversations').select('*, a:profiles!conversations_a_profile(full_name), b:profiles!conversations_b_profile(full_name)').eq('school_id', schoolId()).order('last_message_at', { ascending: false }).limit(100));
+    convs = await D.q('convs', () => db.from('conversations').select('*, a:profiles!conversations_a_profile(full_name, avatar_path), b:profiles!conversations_b_profile(full_name, avatar_path)').eq('school_id', schoolId()).order('last_message_at', { ascending: false }).limit(100));
     const ids = convs.map((c) => c.id);
-    last = new Map(); unread = new Map();
+    last = new Map(); unread = new Map(); peers = new Map((await loadPeers()).map((x) => [x.conversation_id, x]));
     if (!ids.length) return;
     const [msgs, un] = await Promise.all([
       D.q('convs-last', () => db.from('messages').select('conversation_id, body, attachment_name, sender_id, created_at').in('conversation_id', ids).order('created_at', { ascending: false }).limit(250)),
@@ -37,7 +40,7 @@ export async function list(ctx) {
     const rows = convs.filter((c) => !term || (other(c)?.full_name || '').toLowerCase().includes(term));
     mount(ctx.el.querySelector('#rows'), rows.length ? html`<div class="col">${rows.map((c) => {
       const m = last.get(c.id); const n = unread.get(c.id) || 0; const p = other(c);
-      return html`<a class="convo" href="#/messages/${c.id}">${avatar(p, '')}<span class="grow" style="min-width:0"><strong class="ellipsis" style="display:block">${p?.full_name || 'Utilisateur'}</strong>
+      return html`<a class="convo" href="#/messages/${c.id}">${avatar(p, '')}<span class="grow" style="min-width:0"><span class="row" style="gap:0.375rem;min-width:0"><strong class="ellipsis">${p?.full_name || 'Utilisateur'}</strong>${roleBadge(peers.get(c.id))}</span>
         <span class="muted small ellipsis" style="display:block">${m ? `${m.sender_id === S.user.id ? 'Vous : ' : ''}${m.body || (m.attachment_name ? `Pièce jointe : ${m.attachment_name}` : '')}` : 'Aucun message'}</span></span>
         <span class="col" style="align-items:flex-end;gap:0.25rem"><span class="muted small">${m ? dRel(m.created_at) : ''}</span>${n ? html`<span class="badge unread">${n}</span>` : ''}</span></a>`;
     })}</div>` : empty('message-circle', convs.length ? 'Aucun résultat' : 'Aucune conversation', convs.length ? 'Essayez un autre nom.' : can ? 'Écrivez à un professeur, à l’administration ou à un autre membre de votre école.' : 'La messagerie n’est pas ouverte pour votre profil dans cet établissement.'));
@@ -71,7 +74,7 @@ export async function create(ctx) {
   let term = '';
   const draw = () => {
     const rows = contacts.filter((c) => !term || c.full_name.toLowerCase().includes(term));
-    mount(ctx.el.querySelector('#rows'), rows.length ? html`${groups.map(([r, label]) => { const g = rows.filter((c) => c.role === r); return g.length ? html`<div class="card"><h3>${label}</h3><div class="list">${g.map((c) => html`<button class="item" data-u="${c.user_id}" style="background:none;border:0;width:100%;text-align:left;color:inherit">${avatar({ full_name: c.full_name }, '')}<span class="grow"><strong>${c.full_name}</strong><span>${c.detail || roleLabel(c.role)}</span></span>${ic('message-circle')}</button>`)}</div></div>` : ''; })}`
+    mount(ctx.el.querySelector('#rows'), rows.length ? html`${groups.map(([r, label]) => { const g = rows.filter((c) => c.role === r); return g.length ? html`<div class="card"><h3>${label}</h3><div class="list">${g.map((c) => html`<button class="item" data-u="${c.user_id}" style="background:none;border:0;width:100%;text-align:left;color:inherit">${avatar({ full_name: c.full_name, avatar_path: c.avatar_path }, '')}<span class="grow"><strong>${c.full_name}</strong><span>${c.detail || roleLabel(c.role)}</span></span>${ic('message-circle')}</button>`)}</div></div>` : ''; })}`
       : empty('users', 'Personne à contacter', contacts.length ? 'Aucun nom ne correspond.' : 'Il n’y a pour l’instant aucun contact disponible pour vous dans cet établissement.'));
   };
   mount(ctx.el, html`<div class="page narrow"><h1>Nouveau message</h1><p class="muted">Vous pouvez écrire aux personnes de votre établissement autorisées pour votre profil.</p>
@@ -85,12 +88,14 @@ export async function thread(ctx) {
   top({ title: 'Conversation', back: '/messages' });
   mount(ctx.el, html`<div class="page narrow">${skeleton(3)}</div>`);
   const id = ctx.params.id;
-  const conv = await D.q(`conv:${id}`, () => db.from('conversations').select('*, a:profiles!conversations_a_profile(full_name), b:profiles!conversations_b_profile(full_name)').eq('id', id).maybeSingle());
+  const conv = await D.q(`conv:${id}`, () => db.from('conversations').select('*, a:profiles!conversations_a_profile(full_name, avatar_path), b:profiles!conversations_b_profile(full_name, avatar_path)').eq('id', id).maybeSingle());
   if (!ctx.alive()) return;
   if (!conv) return mount(ctx.el, html`<div class="page narrow">${empty('message-circle', 'Conversation introuvable', 'Elle n’existe plus ou ne vous est pas accessible.', html`<a class="btn primary" href="#/messages">Retour</a>`)}</div>`);
   const who = other(conv)?.full_name || 'Utilisateur';
   top({ title: who, back: '/messages' });
-  mount(ctx.el, html`<div class="page narrow"><div id="th"></div></div>`);
+  const peer = (await loadPeers()).find((x) => x.conversation_id === id);
+  if (!ctx.alive()) return;
+  mount(ctx.el, html`<div class="page narrow">${peer ? html`<div class="card flat row" style="gap:0.625rem">${avatar({ full_name: who, avatar_path: peer.avatar_path }, 's')}${roleBadge(peer)}<span class="small grow">${peer.detail}</span></div>` : ''}<div id="th"></div></div>`);
   let marking = false;
   const markRead = async (rows) => {
     if (marking || !rows.some((m) => m.sender_id !== S.user.id && !m.read_at)) return;

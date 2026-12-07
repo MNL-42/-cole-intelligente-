@@ -39,10 +39,10 @@ export async function classDetail(ctx) {
   const load = async () => {
     const [c, st, tp, ab, all] = await Promise.all([
       db.from('classes').select('*').eq('id', id).maybeSingle(),
-      db.from('class_members').select('student_id, profiles!class_members_student_profile(full_name)').eq('class_id', id),
-      db.from('teacher_assignments').select('id, teacher_id, subjects(name), profiles!teacher_assignments_teacher_profile(full_name)').eq('class_id', id),
+      db.from('class_members').select('student_id, profiles!class_members_student_profile(full_name, avatar_path)').eq('class_id', id),
+      db.from('teacher_assignments').select('id, teacher_id, subjects(name), profiles!teacher_assignments_teacher_profile(full_name, avatar_path)').eq('class_id', id),
       db.from('absences').select('id, student_id, justified').eq('class_id', id).eq('date', today),
-      db.from('school_members').select('user_id, profiles(full_name)').eq('school_id', schoolId()).eq('role', 'student').eq('status', 'active'),
+      db.from('school_members').select('user_id, profiles(full_name, avatar_path)').eq('school_id', schoolId()).eq('role', 'student').eq('status', 'active'),
     ]);
     const err = c.error || st.error || tp.error || ab.error || all.error; if (err) throw err;
     return { c: c.data, st: st.data, tp: tp.data, ab: ab.data, all: all.data };
@@ -107,7 +107,7 @@ export async function timetable(ctx) {
   if (!ctx.alive()) return;
   if (!cls.length || !subs.length) return mount(ctx.el, html`<div class="page narrow">${empty('calendar-days', 'Classes et matières nécessaires', 'Créez d’abord au moins une classe et une matière.', html`<a class="btn primary" href="#/gestion/classes">Classes</a>`)}</div>`);
   let cur = cls[0].id; let rows = [];
-  const load = async () => { const { data, error } = await db.from('timetables').select('*, subjects(name), profiles!timetables_teacher_profile(full_name)').eq('class_id', cur).order('start_time'); if (error) throw error; rows = data; };
+  const load = async () => { const { data, error } = await db.from('timetables').select('*, subjects(name), profiles!timetables_teacher_profile(full_name, avatar_path)').eq('class_id', cur).order('start_time'); if (error) throw error; rows = data; };
   const draw = () => mount(ctx.el.querySelector('#rows'), rows.length ? html`<div class="col">${DAYS.map((name, i) => { const day = rows.filter((r) => r.weekday === i + 1); return day.length ? html`<div class="card"><h3>${name}</h3><div class="list">${day.map((t) => html`<div class="item"><span class="grow"><strong>${t.subjects?.name}</strong><span>${t.start_time.slice(0, 5)} – ${t.end_time.slice(0, 5)}${t.room ? ` · salle ${t.room}` : ''}${t.profiles?.full_name ? ` · ${t.profiles.full_name}` : ''}</span></span><button class="btn small icon outline-danger" data-rm="${t.id}" aria-label="Supprimer ce cours">${ic('trash-2')}</button></div>`)}</div></div>` : ''; })}</div>` : empty('calendar-days', 'Aucun cours', 'Ajoutez les cours de cette classe.'));
   mount(ctx.el, html`<div class="page narrow"><div class="section-title"><h1>Emploi du temps</h1><button class="btn primary small" id="new">${ic('plus')}Ajouter un cours</button></div>
     <select class="input" id="cl" aria-label="Classe">${cls.map((c) => html`<option value="${c.id}">${c.name}</option>`)}</select><div id="rows"></div></div>`);

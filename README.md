@@ -11,6 +11,9 @@ Application en ligne : https://mnl-42.github.io/-cole-intelligente-/
 - **Élèves et parents** entrent tout de suite dans l'établissement choisi.
 - **Professeurs** : la direction valide l'accès d'un clic (ou « Tout accepter »), car un professeur voit les membres de l'école.
 - **Direction** : l'établissement est créé et actif dès l'inscription. La plateforme peut le suspendre.
+- **Plusieurs administrateurs** : le fondateur (qui a créé l'école) ajoute des administrateurs par e-mail ou nomme un professeur administrateur, et peut leur retirer ce rôle (page Membres). Les autres administrateurs gèrent l'école mais ne nomment personne.
+- **Messages** : chaque conversation et chaque notification indique qui écrit : Parent (de quel élève), Élève, Professeur ou Administration.
+- **Photos de profil** : visibles par les membres de l'école autorisés à voir ce profil ; les fichiers restent privés (adresses temporaires signées).
 - Classes, matières, élèves, devoirs, quiz, notes, annonces, messages, SOS et bibliothèque sont gérés par établissement. Hors connexion, les envois restent « en attente » jusqu'à confirmation du serveur.
 
 ## Pensé pour la RDC
@@ -30,7 +33,7 @@ Application en ligne : https://mnl-42.github.io/-cole-intelligente-/
 
 | Dossier | Rôle |
 |---|---|
-| `supabase/migrations/` | Base de données (0001 à 0005) : tables, règles de sécurité par école (RLS), actions automatiques, stockage, temps réel, inscription immédiate. À appliquer dans l'ordre. |
+| `supabase/migrations/` | Base de données (0001 à 0006) : tables, règles de sécurité par école (RLS), actions automatiques, stockage, temps réel, inscription immédiate, administrateurs multiples, rôle dans les messages. À appliquer dans l'ordre. |
 | `supabase/functions/inscription/` | Fonction serveur qui crée le compte (clé de service uniquement côté Supabase, jamais dans le navigateur). |
 | `supabase/tests/securite.sql` | Test d'étanchéité entre écoles et entre rôles. Il se termine volontairement par une erreur `RESULTATS`, qui annule les données d'essai. |
 | `index.html`, `manifest.json`, `config.js`, `sw.js` | Point d'entrée de la PWA. `config.js` ne contient que la clé publique Supabase. |

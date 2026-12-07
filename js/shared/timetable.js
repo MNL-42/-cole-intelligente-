@@ -19,7 +19,7 @@ export async function view(ctx) {
       classes = (await D.classes()).filter((c) => ids.includes(c.id));
     } else classes = await D.myClasses();
     const ids = classes.map((c) => c.id);
-    rows = ids.length ? await D.q('tt-all', () => { let b = db.from('timetables').select('*, subjects(name,color), classes(name), profiles!timetables_teacher_profile(full_name)').in('class_id', ids).order('start_time'); if (role() === 'teacher') b = b.eq('teacher_id', S.user.id); return b; }) : [];
+    rows = ids.length ? await D.q('tt-all', () => { let b = db.from('timetables').select('*, subjects(name,color), classes(name), profiles!timetables_teacher_profile(full_name, avatar_path)').in('class_id', ids).order('start_time'); if (role() === 'teacher') b = b.eq('teacher_id', S.user.id); return b; }) : [];
   } catch (e) { return mount(ctx.el, html`<div class="page">${empty('calendar-days', 'Emploi du temps indisponible', friendly(e), html`<button class="btn primary" onclick="location.reload()">Réessayer</button>`)}</div>`); }
   if (!ctx.alive()) return;
   let cls = classes.length > 1 && role() !== 'teacher' ? classes[0].id : 'all';

@@ -8,7 +8,7 @@ import { friendly } from '../errors.js';
 import { top } from '../layout.js';
 import { go } from '../router.js';
 
-const COURSE = 'id, title, description, objectives, published, class_id, subject_id, teacher_id, created_at, subjects(name,color), classes(name), profiles!courses_teacher_profile(full_name), lessons(id)';
+const COURSE = 'id, title, description, objectives, published, class_id, subject_id, teacher_id, created_at, subjects(name,color), classes(name), profiles!courses_teacher_profile(full_name, avatar_path), lessons(id)';
 
 export async function list(ctx) {
   top({ title: 'Cours' });

@@ -8,7 +8,7 @@ import { friendly } from '../errors.js';
 import { canMessage } from '../permissions.js';
 
 async function load() {
-  const links = await D.q('p-links', () => db.from('parent_links').select('id, status, student_id, student:profiles!parent_links_student_profile(full_name)').eq('parent_id', S.user.id).eq('school_id', schoolId()));
+  const links = await D.q('p-links', () => db.from('parent_links').select('id, status, student_id, student:profiles!parent_links_student_profile(full_name, avatar_path)').eq('parent_id', S.user.id).eq('school_id', schoolId()));
   const act = links.filter((l) => l.status === 'active');
   const [classes, ann] = await Promise.all([
     act.length ? D.q('p-classes', () => db.from('class_members').select('student_id, classes(name)').in('student_id', act.map((l) => l.student_id))) : [],

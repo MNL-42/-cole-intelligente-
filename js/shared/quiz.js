@@ -8,7 +8,7 @@ import { top } from '../layout.js';
 import { go } from '../router.js';
 import * as local from '../offline.js';
 
-const SEL = '*, subjects(name), classes(name), teacher:profiles!quizzes_teacher_profile(full_name)';
+const SEL = '*, subjects(name), classes(name), teacher:profiles!quizzes_teacher_profile(full_name, avatar_path)';
 const LET = 'ABCDEFGH';
 
 export async function list(ctx) {

@@ -86,7 +86,7 @@ export async function attempts(ctx) {
   top({ title: 'Copies du quiz', back: `/quiz/${id}` });
   mount(ctx.el, html`<div class="page narrow">${skeleton(3)}</div>`);
   const draw = async () => {
-    const { data, error } = await db.from('quiz_attempts').select('*, profiles!quiz_attempts_student_profile(full_name)').eq('quiz_id', id).not('finished_at', 'is', null).order('finished_at', { ascending: false });
+    const { data, error } = await db.from('quiz_attempts').select('*, profiles!quiz_attempts_student_profile(full_name, avatar_path)').eq('quiz_id', id).not('finished_at', 'is', null).order('finished_at', { ascending: false });
     if (error) return mount(ctx.el, html`<div class="page narrow">${empty('inbox', 'Copies indisponibles', friendly(error))}</div>`);
     if (!ctx.alive()) return;
     mount(ctx.el, html`<div class="page narrow"><h1>Copies du quiz</h1>${data.length ? html`<div class="card"><div class="list">${data.map((t) => html`<button class="item" data-a="${t.id}" style="background:none;border:0;width:100%;text-align:left;color:inherit">${avatar(t.profiles, 's')}<span class="grow"><strong>${t.profiles?.full_name || 'Élève'}</strong><span>${dDateTime(t.finished_at)}${t.late ? ' · hors délai' : ''}</span></span>${t.needs_review ? badge('À corriger', 'warn') : badge(`${nf(t.score, 2)}/${nf(t.max_score)}`, 'ok')}</button>`)}</div></div>` : empty('inbox', 'Aucune copie', 'Les élèves n’ont pas encore passé ce quiz.')}</div>`);

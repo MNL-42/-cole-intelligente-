@@ -104,6 +104,7 @@ export function on20(score, max) { return max ? (score / max) * 20 : 0; }
 // ---------- Composants ----------
 export function avatar(p, cls = '', url = '') {
   const name = p?.full_name || p?.name || '';
+  if (!url && p?.avatar_path) return html`<span class="avatar ${cls}" aria-hidden="true" data-av="${p.avatar_path}">${initials(name)}</span>`;
   return url ? html`<span class="avatar ${cls}"><img src="${url}" alt="" loading="lazy"></span>` : html`<span class="avatar ${cls}" aria-hidden="true">${initials(name)}</span>`;
 }
 export const empty = (icon, title, text = '', action = '') => html`<div class="empty"><span class="icobox c-tq">${ic(icon)}</span><h3>${title}</h3>${text ? html`<p>${text}</p>` : ''}${action}</div>`;

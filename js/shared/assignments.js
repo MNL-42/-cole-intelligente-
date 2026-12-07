@@ -11,7 +11,7 @@ import * as local from '../offline.js';
 import * as F from '../files.js';
 
 export const KINDS = { devoir: 'Devoir', interrogation: 'Interrogation', examen: 'Examen' };
-const SEL = '*, subjects(name,color), classes(name), teacher:profiles!assignments_teacher_profile(full_name)';
+const SEL = '*, subjects(name,color), classes(name), teacher:profiles!assignments_teacher_profile(full_name, avatar_path)';
 
 export async function list(ctx) {
   top({ title: 'Devoirs' });
