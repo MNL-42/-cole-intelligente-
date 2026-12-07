@@ -226,3 +226,4 @@ table.t { width: 100%; border-collapse: collapse; font-size: var(--fs-s); }
 /* Séparateur de jour et petits compléments de messagerie */
 .daysep { align-self: center; margin: 10px 0 4px; padding: 3px 12px; border-radius: 999px; background: var(--surface-2); color: var(--muted); font-size: var(--fs-s); text-transform: capitalize; }
 .bubble .attach[disabled] { cursor: default; opacity: .85; }
+.flip { transform: rotate(180deg); }

@@ -41,7 +41,7 @@ export async function home(ctx) {
         <span class="grow"><strong class="clamp2" style="display:block">${r.description}</strong>
           <span class="muted small">${isStudent ? `${r.teacher?.full_name || 'Professeur'} · ` : `${r.student?.full_name || 'Élève'} · ${r.classes?.name || ''} · `}${r.subjects?.name || ''} · ${dRel(r.updated_at)}</span></span>
         ${sBadge(r.status)}</a>`)}</div>`
-        : pend.length ? '' : empty(isStudent ? 'life-buoy' : 'inbox', isStudent ? 'Aucune demande' : 'Aucune demande ici', isStudent ? 'Quand vous êtes bloqué sur un exercice ou une leçon, demandez de l’aide à votre professeur.' : filter === 'pending' ? 'Aucun élève n’attend de réponse pour le moment.' : 'Rien à afficher pour ce filtre.')}`);
+        : pend.length ? '' : empty(isStudent ? 'circle-help' : 'inbox', isStudent ? 'Aucune demande' : 'Aucune demande ici', isStudent ? 'Quand vous êtes bloqué sur un exercice ou une leçon, demandez de l’aide à votre professeur.' : filter === 'pending' ? 'Aucun élève n’attend de réponse pour le moment.' : 'Rien à afficher pour ce filtre.')}`);
     ctx.el.querySelectorAll('[data-f]').forEach((b) => { const k = b.dataset.f; b.setAttribute('aria-pressed', String(k === filter)); const n = k === 'all' ? rows.length : count(k); const c = b.querySelector('.n'); if (c) c.textContent = n ? ` ${n}` : ''; });
   };
   try { await load(); } catch (e) { return mount(ctx.el, html`<div class="page narrow">${empty('triangle-alert', 'SOS indisponible', friendly(e), html`<button class="btn primary" onclick="location.reload()">Réessayer</button>`)}</div>`); }

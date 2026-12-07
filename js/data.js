@@ -42,3 +42,11 @@ export async function lessonStats() {
 
 export const nameOf = (p) => p?.full_name || 'Utilisateur';
 export const weekday = () => ((new Date().getDay() + 6) % 7) + 1; // 1 = lundi … 7 = dimanche
+
+// Combinaisons classe + matière + professeur utilisables pour créer un devoir, un quiz, etc.
+export async function pairs() {
+  const links = await teacherLinks(role() === 'teacher' ? S.user.id : undefined);
+  return links.map((l) => ({ id: l.id, class_id: l.class_id, subject_id: l.subject_id, teacher_id: l.teacher_id, label: `${l.subjects?.name} — ${l.classes?.name}${role() === 'school_admin' ? ` (${l.profiles?.full_name || ''})` : ''}` }));
+}
+// Élèves d'une classe (avec nom).
+export const classStudents = (classId) => q(`cstud:${classId}`, () => db.from('class_members').select('student_id, profiles!class_members_student_profile(full_name)').eq('class_id', classId).eq('school_id', schoolId()));

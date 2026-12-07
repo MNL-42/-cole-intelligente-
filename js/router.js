@@ -39,8 +39,10 @@ async function render() {
   if (cleanup) { try { cleanup(); } catch { /* ignoré */ } cleanup = null; }
   const target = hit || { r: { handler: notFound, opts: {} }, params: {} };
   current = { path: p, pattern: hit?.r.pattern || '*', params: target.params, query: query() };
-  const host = renderer ? renderer(target.r.opts, current) : document.getElementById('app');
+  let host = renderer ? renderer(target.r.opts, current) : document.getElementById('app');
   if (!host) return;
+  // Conteneur neuf à chaque page : les écouteurs de la page précédente disparaissent avec l'ancien.
+  const fresh = host.cloneNode(false); host.replaceWith(fresh); host = fresh;
   host.scrollTop = 0; window.scrollTo(0, 0);
   const ctx = { ...current, el: host, alive: () => my === token, onLeave: (fn) => { const prev = cleanup; cleanup = () => { prev?.(); fn(); }; } };
   try {
