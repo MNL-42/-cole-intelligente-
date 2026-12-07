@@ -2,6 +2,7 @@
 import { db } from '../supabase.js';
 import { S, role, schoolId } from '../auth.js';
 import * as D from '../data.js';
+import { banner } from '../images.js';
 import { html, ic, mount, progress, empty, subjectIcon, skeleton, badge, toast, confirmBox, debounce, rich, raw, nf } from '../ui.js';
 import { friendly } from '../errors.js';
 import { top } from '../layout.js';
@@ -30,6 +31,7 @@ export async function list(ctx) {
       : empty('book-open', staff ? 'Aucun cours pour l’instant' : 'Aucun cours disponible', staff ? 'Créez votre premier cours : vos élèves le verront dès sa publication.' : 'Vos professeurs n’ont pas encore publié de cours pour votre classe.', staff && role() === 'teacher' ? html`<a class="btn primary" href="#/cours/nouveau">${ic('plus')}Créer un cours</a>` : ''));
   };
   mount(ctx.el, html`<div class="page">
+    ${banner('salle_classe')}
     <div class="section-title"><h1>Cours</h1>${staff ? html`<a class="btn primary small" href="#/cours/nouveau">${ic('plus')}Nouveau</a>` : ''}</div>
     <div class="input-icon">${ic('search')}<input class="input" id="s" type="search" placeholder="Rechercher un cours…" aria-label="Rechercher un cours"></div>
     ${classes.length > 1 ? html`<div class="chips" id="chips"><button class="chip" aria-pressed="true" data-c="all">Toutes</button>${classes.map((c) => html`<button class="chip" aria-pressed="false" data-c="${c.id}">${c.name}</button>`)}</div>` : ''}

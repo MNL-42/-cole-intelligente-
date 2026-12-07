@@ -38,13 +38,10 @@ export async function togglePresentation() {
   return on;
 }
 
-// Économie de données : photos remplacées par des illustrations légères. Automatique si le réseau est lent ou si l'économie est demandée.
-export const saverMode = () => { try { return localStorage.getItem('ei.saver') || 'auto'; } catch { return 'auto'; } };
-export const saverOn = () => {
-  const m = saverMode(); if (m === '1') return true; if (m === '0') return false;
-  const c = navigator.connection; return !!(c && (c.saveData || /(^|-)2g$/.test(c.effectiveType || '')));
-};
-export function setSaver(m) { try { m === 'auto' ? localStorage.removeItem('ei.saver') : localStorage.setItem('ei.saver', m); } catch { /* ignoré */ } document.body.classList.toggle('saver', saverOn()); }
+// Économie de données (facultative, désactivée par défaut) : photos remplacées par des illustrations légères.
+export const saverMode = () => { try { return localStorage.getItem('ei.saver') === '1' ? '1' : '0'; } catch { return '0'; } };
+export const saverOn = () => saverMode() === '1';
+export function setSaver(m) { try { m === '1' ? localStorage.setItem('ei.saver', '1') : localStorage.removeItem('ei.saver'); } catch { /* ignoré */ } document.body.classList.toggle('saver', saverOn()); }
 
 export function setZoom(z) {
   zoom = Math.max(ZOOMS[0], Math.min(ZOOMS[ZOOMS.length - 1], z));
@@ -71,7 +68,7 @@ export function displaySheet() {
       <div class="row card flat" style="justify-content:space-between"><b>Taille de l’affichage</b>
         <span class="row"><button class="btn icon" id="d-m" aria-label="Réduire">A−</button><b id="d-v" style="min-width:3.5rem;text-align:center">${Math.round(zoom * 100)} %</b><button class="btn icon" id="d-p" aria-label="Agrandir">A+</button></span></div>
       <button class="btn ghost" id="d-0">Taille automatique</button>
-      <div class="col" style="gap:.5rem"><b>Économie de données</b><div class="tabs" role="radiogroup" aria-label="Économie de données">${[['auto', 'Auto'], ['1', 'Activée'], ['0', 'Désactivée']].map(([k, l]) => html`<button class="tab" role="radio" aria-selected="${saverMode() === k}" data-sv="${k}">${l}</button>`)}</div></div>
+      <div class="col" style="gap:.5rem"><b>Économie de données</b><div class="tabs" role="radiogroup" aria-label="Économie de données">${[['0', 'Avec photos'], ['1', 'Sans photos']].map(([k, l]) => html`<button class="tab" role="radio" aria-selected="${saverMode() === k}" data-sv="${k}">${l}</button>`)}</div></div>
     </div><button class="btn ghost block" data-close>Fermer</button>`);
   const v = () => { s.el.querySelector('#d-v').textContent = `${Math.round(zoom * 100)} %`; };
   s.el.addEventListener('click', async (e) => {

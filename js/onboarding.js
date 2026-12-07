@@ -1,14 +1,14 @@
 // Écrans publics : bienvenue, connexion, inscription, choix de l'établissement, attente de validation.
 import * as A from './auth.js';
 import { S, store } from './auth.js';
-import { html, ic, mount, busy, formData, setFieldError, clearErrors, toast, badge, raw, empty, confirmBox, dRel } from './ui.js';
+import { flag, html, ic, mount, busy, formData, setFieldError, clearErrors, toast, badge, raw, empty, confirmBox, dRel } from './ui.js';
 import { friendly } from './errors.js';
 import { go, query } from './router.js';
-import { photo, credit } from './images.js';
+import { photo, credit, banner } from './images.js';
 import { roleLabel } from './permissions.js';
 import { live } from './live.js';
 
-const brand = (sub = 'Plateforme éducative multi-établissements') => html`<div class="brand"><img src="assets/icons/logo.svg" alt="" width="76" height="76"><h1>École <b>Intelligente</b></h1><p>${sub}</p></div>`;
+const brand = (sub = 'Plateforme éducative multi-établissements') => html`<div class="brand"><img src="assets/icons/logo.svg" alt="" width="76" height="76"><h1>École <b>Intelligente</b></h1><p>${flag()} ${sub}</p></div>`;
 const wrap = (inner) => html`<main class="auth"><div class="auth-card">${inner}</div></main>`;
 
 function pwField(name = 'password', label = 'Mot de passe', auto = 'current-password') {
@@ -31,7 +31,7 @@ export function welcome(ctx) {
     <p class="center muted">Vos cours, la bibliothèque de l’école, vos devoirs et vos professeurs, même depuis la maison.</p>
     <a class="btn primary block" href="#/connexion">Se connecter</a>
     <a class="btn block" href="#/inscription">Créer un compte</a>
-    <p class="slogan"><b>Une école plus proche de vous, partout en RDC.</b></p>
+    <p class="slogan">${flag()} <b>Une école plus proche de vous, partout en RDC.</b> ${flag()}</p>
     <p class="small muted center">${credit('accueil_eleves')}</p>`));
 }
 
@@ -81,6 +81,7 @@ export async function signup(ctx) {
   const roles = [['student', 'Élève', 'graduation-cap'], ['teacher', 'Professeur', 'pen-line'], ['parent', 'Parent', 'users'], ['school_admin', 'Direction', 'landmark']];
   mount(ctx.el, wrap(html`
     ${brand('Créer votre compte')}
+    ${banner('classe_souriante')}
     <form class="form card" id="f" novalidate>
       <div class="field"><label for="nom">Nom complet</label><div class="input-icon">${ic('user')}<input class="input" id="nom" name="nom" autocomplete="name" required maxlength="80"></div></div>
       <div class="field"><label for="email">Adresse e-mail</label><div class="input-icon">${ic('mail')}<input class="input" id="email" name="email" type="email" autocomplete="email" inputmode="email" required></div></div>

@@ -1,7 +1,7 @@
 // Coque de l'application : barre du haut, menu latéral (tablette, ordinateur) et barre du bas (téléphone).
 import { S, role, school, active, switchSchool, switchMode } from './auth.js';
 import { navFor, roleLabel } from './permissions.js';
-import { html, ic, esc, mount, $, sheet, avatar } from './ui.js';
+import { html, ic, esc, mount, $, sheet, avatar, flag } from './ui.js';
 import { N, onNotif } from './notifications.js';
 import * as local from './offline.js';
 import { go, path, back } from './router.js';
@@ -30,7 +30,7 @@ export function build() {
   mount(app(), html`
     <div class="shell">
       <nav class="sidebar" aria-label="Navigation principale">
-        <div class="side-brand"><img src="assets/icons/logo.svg" alt="" width="38" height="38"><div>École Intelligente<small class="ellipsis" style="max-width:10.625rem">${name}</small></div></div>
+        <div class="side-brand"><img src="assets/icons/logo.svg" alt="" width="38" height="38"><div>École Intelligente<small class="ellipsis" style="max-width:10.625rem">${flag()} ${name}</small></div></div>
         ${nav.bar.map((l) => link(l, cur))}
         ${nav.more.length ? html`<div class="side-title">Plus</div>${nav.more.map((l) => link(l, cur))}` : ''}
         ${multi ? html`<div class="side-title">Compte</div><button class="navlink" id="switch" style="background:none;border:0;width:100%">${ic('refresh-cw')}<span class="t">Changer d’espace</span></button>` : ''}
@@ -38,6 +38,7 @@ export function build() {
       <div class="main">
         <header class="topbar" id="topbar"></header>
         <div id="view" tabindex="-1"></div>
+        <footer class="foot">${flag()}<span>Une école plus proche de vous, partout en RDC</span>${flag()}</footer>
       </div>
       <nav class="bottomnav" aria-label="Navigation principale">${nav.bar.map((l) => link(l, cur))}</nav>
     </div>`);
@@ -84,7 +85,7 @@ export function top({ title = '', back: backTo = null, right = '' } = {}) {
   const sc = school();
   mount(el, html`
     ${backTo ? html`<button class="btn ghost icon" id="back" aria-label="Retour">${ic('arrow-left')}</button>` : ''}
-    ${brand ? html`<img src="assets/icons/logo.svg" alt="" width="30" height="30"><h1 class="ellipsis">${role() === 'super' ? 'Super administration' : sc?.name || 'École Intelligente'}</h1>` : html`<h1 class="ellipsis">${title}</h1>`}
+    ${brand ? html`<img src="assets/icons/logo.svg" alt="" width="30" height="30"><h1 class="ellipsis">${role() === 'super' ? 'Super administration' : sc?.name || 'École Intelligente'}</h1>${flag('top')}` : html`<h1 class="ellipsis">${title}</h1>`}
     <span id="netpill" class="badge warn" hidden></span>
     ${right}
     ${canFullscreen() ? html`<button class="btn ghost icon only-tab" data-fs aria-label="Plein écran" title="Plein écran (F)">${ic(fullscreenOn() ? 'minimize' : 'maximize')}</button>` : ''}

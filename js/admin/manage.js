@@ -2,6 +2,7 @@
 import { db } from '../supabase.js';
 import { S, school, schoolId, refreshMembers, origin } from '../auth.js';
 import { share } from '../share.js';
+import { banner } from '../images.js';
 import { html, ic, mount, empty, skeleton, avatar, firstName, toast, busy, formData, setFieldError, clearErrors, badge, nf, dRel, size } from '../ui.js';
 import { friendly } from '../errors.js';
 import { top } from '../layout.js';
@@ -27,6 +28,7 @@ export async function dashboard(ctx) {
   const T = (href, icon, color, label, badgeN) => html`<a class="tile" href="${href}"><span class="icobox ${color}">${ic(icon)}</span>${label}${badgeN ? html`<span class="navbadge">${badgeN}</span>` : ''}</a>`;
   mount(ctx.el, html`<div class="page">
     <section class="row hello" style="gap:0.875rem">${avatar(S.profile, 'l', S.avatar)}<div class="grow"><h1>Bonjour ${firstName(S.profile?.full_name) || ''} !</h1><p class="muted">Administration de ${sc?.name}</p></div><button class="btn small" id="invite">${ic('send')}Inviter</button></section>
+    ${banner('ecole_batiment')}
     ${n.pendingMembers || n.pendingParents ? html`<div class="banner">${ic('user-check')}<span class="grow">${n.pendingMembers ? `${n.pendingMembers} inscription${n.pendingMembers > 1 ? 's' : ''} à valider` : ''}${n.pendingMembers && n.pendingParents ? ' · ' : ''}${n.pendingParents ? `${n.pendingParents} lien${n.pendingParents > 1 ? 's' : ''} parent à valider` : ''}</span><a class="btn small primary" href="#/gestion/${n.pendingMembers ? 'membres' : 'parents'}">Traiter</a></div>` : ''}
     <section class="grid c3"><div class="stat"><b>${nf(n.students)}</b><span>Élèves</span></div><div class="stat"><b>${nf(n.teachers)}</b><span>Professeurs</span></div><div class="stat"><b>${nf(n.classes)}</b><span>Classes</span></div></section>
     <div class="tiles">${T('#/gestion/membres', 'users', 'c-em', 'Membres', n.pendingMembers)}${T('#/gestion/classes', 'graduation-cap', 'c-bl', 'Classes')}${T('#/gestion/matieres', 'book', 'c-or', 'Matières')}${T('#/gestion/emploi', 'calendar-days', 'c-vi', 'Emploi du temps')}${T('#/gestion/parents', 'user-check', 'c-tq', 'Parents', n.pendingParents)}${T('#/annonces', 'megaphone', 'c-ro', 'Annonces')}${T('#/bibliotheque', 'library', 'c-bl', 'Bibliothèque')}${T('#/gestion/stats', 'chart-column', 'c-em', 'Statistiques')}${T('#/gestion/ecole', 'settings', 'c-or', 'Paramètres')}${T('#/gestion/journal', 'history', 'c-vi', 'Journal')}${T('#/sos', 'triangle-alert', 'c-ro', 'SOS', 0)}</div></div>`);

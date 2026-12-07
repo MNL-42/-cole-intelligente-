@@ -53,8 +53,8 @@ export async function profile(ctx) {
       </section>
 
       <section class="card col">
-        <h3>Économie de données</h3><p class="muted small">Remplace les photos par des illustrations légères. Automatique quand le réseau est lent.</p>
-        <div class="tabs" role="radiogroup" aria-label="Économie de données">${[['auto', 'Auto'], ['1', 'Activée'], ['0', 'Désactivée']].map(([k, l]) => html`<button class="tab" role="radio" aria-selected="${saverMode() === k}" data-sv="${k}">${l}</button>`)}</div>
+        <h3>Économie de données</h3><p class="muted small">Les photos sont affichées par défaut. Choisissez « Sans photos » si votre forfait de données est limité.</p>
+        <div class="tabs" role="radiogroup" aria-label="Économie de données">${[['0', 'Avec photos'], ['1', 'Sans photos']].map(([k, l]) => html`<button class="tab" role="radio" aria-selected="${saverMode() === k}" data-sv="${k}">${l}</button>`)}</div>
       </section>
 
       <section class="card col">

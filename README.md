@@ -18,7 +18,7 @@ Application en ligne : https://mnl-42.github.io/-cole-intelligente-/
 - **Appel** : les professeurs notent les absents par classe et par date ; parents et élèves les voient dans « Résultats ».
 - **Partage WhatsApp** : annonces et invitation de l'école (« Inviter » dans l'espace direction), via la feuille de partage du téléphone ou WhatsApp.
 - **Relevé de notes imprimable** : bouton « Imprimer » dans les résultats (PDF ou papier).
-- **Économie de données** : photos remplacées par des illustrations légères, automatiquement quand le réseau est lent ou en mode économie du téléphone (réglable dans Profil).
+- **Photos et drapeau** : photos libres de droits d'élèves africains en classe (Pexels) et drapeau de la RDC dessiné en SVG, en haut des pages principales et en bas de page. Option « Sans photos » dans Profil pour économiser les données.
 
 ## Affichage sur tous les écrans
 

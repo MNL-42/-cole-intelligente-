@@ -2,6 +2,7 @@
 import { db } from '../supabase.js';
 import { S, school } from '../auth.js';
 import * as D from '../data.js';
+import { banner } from '../images.js';
 import { html, ic, mount, progress, empty, dueIn, dDate, dTime, avatar, firstName, skeleton, subjectIcon, raw } from '../ui.js';
 import { canMessage } from '../permissions.js';
 import { N } from '../notifications.js';
@@ -54,6 +55,7 @@ function draw(ctx, d) {
         <div class="row wrap" style="margin-top:0.5rem;gap:0.375rem"><span class="badge gold">${ic('school')}${sc?.name}</span>${d.classes.map((c) => html`<span class="badge">${c.name}</span>`)}</div>
       </div>
     </section>
+    ${banner('eleves_concentres')}
 
     ${!d.classes.length ? html`<div class="banner info">${ic('info')}Vous n’êtes pas encore placé(e) dans une classe : l’administration doit vous y inscrire pour afficher vos cours.</div>` : ''}
 

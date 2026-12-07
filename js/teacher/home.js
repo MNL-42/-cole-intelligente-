@@ -2,6 +2,7 @@
 import { db } from '../supabase.js';
 import { S, school } from '../auth.js';
 import * as D from '../data.js';
+import { banner } from '../images.js';
 import { html, ic, mount, empty, skeleton, avatar, firstName, dRel, dDateTime, subjectIcon, badge } from '../ui.js';
 import { friendly } from '../errors.js';
 import { N } from '../notifications.js';
@@ -28,6 +29,7 @@ export async function dashboard(ctx) {
     const classes = [...new Map(d.links.map((l) => [l.class_id, l.classes])).values()].filter(Boolean);
     mount(ctx.el, html`<div class="page">
       <section class="row hello" style="gap:0.875rem">${avatar(S.profile, 'l', S.avatar)}<div class="grow"><h1>Bonjour ${firstName(S.profile?.full_name) || ''} !</h1><p class="muted">Espace professeur</p><div class="row wrap" style="margin-top:0.5rem;gap:0.375rem"><span class="badge gold">${ic('school')}${school()?.name}</span>${classes.map((c) => html`<span class="badge">${c.name}</span>`)}</div></div></section>
+    ${banner('professeur_classe')}
       ${!d.links.length ? html`<div class="banner info">${ic('info')}Aucune classe ne vous est encore attribuée : l’administration doit le faire pour que vous puissiez créer des cours et des devoirs.</div>` : ''}
       <div class="tiles">
         <a class="tile sos" href="#/sos"><span class="icobox">${ic('triangle-alert')}</span>SOS${pending.length ? html`<span class="navbadge">${pending.length}</span>` : ''}</a>

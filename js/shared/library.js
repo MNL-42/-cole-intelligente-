@@ -2,6 +2,7 @@
 import { db } from '../supabase.js';
 import { S, role, schoolId } from '../auth.js';
 import * as D from '../data.js';
+import { banner } from '../images.js';
 import { html, ic, mount, busy, formData, toast, empty, skeleton, badge, size, debounce, setFieldError, clearErrors, sheet, confirmBox, raw, dDate } from '../ui.js';
 import { friendly, isNetworkError } from '../errors.js';
 import { top } from '../layout.js';
@@ -54,6 +55,7 @@ export async function list(ctx) {
     })}</div>` : empty('library', f.tab === 'hors' ? 'Rien sur cet appareil' : f.tab === 'favoris' ? 'Aucun favori' : 'Aucun document trouvé', f.tab === 'hors' ? 'Appuyez sur l’icône de téléchargement d’un document pour le lire sans connexion.' : f.tab === 'tout' && !st.rows.length ? (staff ? 'Ajoutez les livres et documents de votre école.' : 'La bibliothèque de votre école est encore vide.') : 'Essayez d’autres mots ou retirez un filtre.'));
   };
   mount(ctx.el, html`<div class="page">
+    ${banner('bibliotheque')}
     <div class="section-title"><h1>Bibliothèque</h1>${staff ? html`<button class="btn primary small" id="add">${ic('plus')}Ajouter</button>` : ''}</div>
     <div class="input-icon">${ic('search')}<input class="input" id="s" type="search" placeholder="Rechercher par titre, auteur ou matière…" aria-label="Rechercher dans la bibliothèque"></div>
     <div class="tabs" role="tablist">${[['tout', 'Tout'], ['favoris', 'Favoris'], ['recents', 'Lus récemment'], ['hors', 'Hors ligne']].map(([k, l]) => html`<button class="tab" role="tab" data-tab="${k}" aria-selected="${k === 'tout'}">${l}</button>`)}</div>

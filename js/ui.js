@@ -219,3 +219,6 @@ export function applyTheme(t) {
   if (t) document.documentElement.setAttribute('data-theme', t); else document.documentElement.removeAttribute('data-theme');
   try { t ? localStorage.setItem('ei.theme', t) : localStorage.removeItem('ei.theme'); } catch { /* ignoré */ }
 }
+
+// Drapeau de la RDC (décoratif ; dessiné en SVG dans assets/icons/drc-flag.svg).
+export const flag = (cls = '') => html`<img class="flag ${cls}" src="assets/icons/drc-flag.svg" alt="" width="24" height="18">`;

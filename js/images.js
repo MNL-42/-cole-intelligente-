@@ -1,5 +1,5 @@
 // Photos : adresses vérifiées listées dans assets/images/image-sources.json, avec image de remplacement.
-import { html, raw } from './ui.js';
+import { html, raw, flag } from './ui.js';
 import { saverOn } from './display.js';
 
 let SOURCES = {};
@@ -22,6 +22,8 @@ export function photo(key, { w = 640, ratio = 16 / 9, cls = '', eager = false } 
     sizes="(min-width:1024px) ${w}px, 100vw" alt="${s.alt}" width="${w}" height="${Math.round(w / ratio)}" data-fb="${FALLBACK}"
     loading="${eager ? 'eager' : 'lazy'}" decoding="async" referrerpolicy="no-referrer">`;
 }
+// Bandeau photo avec le drapeau de la RDC, en haut des pages principales.
+export const banner = (key, { cap = '' } = {}) => html`<div class="pbanner">${photo(key, { w: 960, ratio: 21 / 8 })}${cap ? html`<span class="cap">${cap}</span>` : ''}${flag()}</div>`;
 export const credit = (key) => { const s = SOURCES[key]; return s ? `Photo : ${s.auteur} / ${s.source}` : ''; };
 
 // Si une photo ne charge pas, on affiche l'illustration locale.

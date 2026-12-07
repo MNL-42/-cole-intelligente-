@@ -95,5 +95,29 @@
     "alt": "Façade d'un bâtiment universitaire à Pretoria, Afrique du Sud",
     "ratio": "16/9",
     "repli": "assets/images/repli.svg"
+  },
+  "salle_classe": {
+    "url": "https://images.pexels.com/photos/28593054/pexels-photo-28593054.jpeg?auto=compress&cs=tinysrgb&h=627&fit=crop&w=1200",
+    "base": "https://images.pexels.com/photos/28593054/pexels-photo-28593054.jpeg",
+    "page": "https://www.pexels.com/photo/young-african-students-in-classroom-setting-28593054/",
+    "source": "Pexels",
+    "titre": "Young African Students in Classroom Setting",
+    "auteur": "Şeyhmus Kino",
+    "licence": "Licence Pexels : usage libre, sans obligation de mention (https://www.pexels.com/license/)",
+    "alt": "Jeunes élèves africains dans une salle de classe",
+    "ratio": "16/9",
+    "repli": "assets/images/repli.svg"
+  },
+  "eleves_concentres": {
+    "url": "https://images.pexels.com/photos/34162714/pexels-photo-34162714.jpeg?auto=compress&cs=tinysrgb&h=627&fit=crop&w=1200",
+    "base": "https://images.pexels.com/photos/34162714/pexels-photo-34162714.jpeg",
+    "page": "https://www.pexels.com/photo/african-students-focused-on-classroom-studies-34162714/",
+    "source": "Pexels",
+    "titre": "African Students Focused on Classroom Studies",
+    "auteur": "Tosin Olowoleni",
+    "licence": "Licence Pexels : usage libre, sans obligation de mention (https://www.pexels.com/license/)",
+    "alt": "Élèves africains en uniforme, concentrés en classe",
+    "ratio": "16/9",
+    "repli": "assets/images/repli.svg"
   }
 }

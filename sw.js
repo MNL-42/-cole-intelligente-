@@ -12,6 +12,7 @@ const CORE = [
   'assets/fonts/sora-latin-700-normal.woff2',
   'assets/fonts/sora-latin-800-normal.woff2',
   'assets/icons/apple-touch-icon.png',
+  'assets/icons/drc-flag.svg',
   'assets/icons/favicon.svg',
   'assets/icons/icon-192.png',
   'assets/icons/icon-512.png',
