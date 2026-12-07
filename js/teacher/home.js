@@ -27,7 +27,7 @@ export async function dashboard(ctx) {
     const byA = new Map(); d.subs.forEach((s) => { const k = s.assignment_id; if (!byA.has(k)) byA.set(k, { a: s.assignments, n: 0 }); byA.get(k).n++; });
     const classes = [...new Map(d.links.map((l) => [l.class_id, l.classes])).values()].filter(Boolean);
     mount(ctx.el, html`<div class="page">
-      <section class="card row" style="gap:0.875rem">${avatar(S.profile, 'l', S.avatar)}<div class="grow"><h1>Bonjour ${firstName(S.profile?.full_name) || ''} !</h1><p class="muted">Espace professeur</p><div class="row wrap" style="margin-top:0.5rem;gap:0.375rem"><span class="badge gold">${ic('school')}${school()?.name}</span>${classes.map((c) => html`<span class="badge">${c.name}</span>`)}</div></div></section>
+      <section class="row hello" style="gap:0.875rem">${avatar(S.profile, 'l', S.avatar)}<div class="grow"><h1>Bonjour ${firstName(S.profile?.full_name) || ''} !</h1><p class="muted">Espace professeur</p><div class="row wrap" style="margin-top:0.5rem;gap:0.375rem"><span class="badge gold">${ic('school')}${school()?.name}</span>${classes.map((c) => html`<span class="badge">${c.name}</span>`)}</div></div></section>
       ${!d.links.length ? html`<div class="banner info">${ic('info')}Aucune classe ne vous est encore attribuée : l’administration doit le faire pour que vous puissiez créer des cours et des devoirs.</div>` : ''}
       <div class="tiles">
         <a class="tile sos" href="#/sos"><span class="icobox">${ic('triangle-alert')}</span>SOS${pending.length ? html`<span class="navbadge">${pending.length}</span>` : ''}</a>

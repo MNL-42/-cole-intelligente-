@@ -46,8 +46,8 @@
   --glow: 0 0 0 1px rgba(16, 185, 129, .35), 0 0.5rem 1.75rem rgba(16, 185, 129, .18);
   --grad-accent: linear-gradient(135deg, var(--emeraude), var(--turquoise));
   --grad-gold: linear-gradient(180deg, #F2D675, #C29B22);
-  --grad-page: radial-gradient(68.75rem 32.5rem at 85% -10%, rgba(0, 214, 181, .10), transparent 60%),
-               radial-gradient(56.25rem 30rem at -10% 8%, rgba(212, 175, 55, .07), transparent 55%);
+  --grad-page: radial-gradient(68.75rem 32.5rem at 85% -10%, rgba(0, 214, 181, .05), transparent 60%),
+               radial-gradient(56.25rem 30rem at -10% 8%, rgba(212, 175, 55, .03), transparent 55%);
 
   /* Formes et espacements */
   --r-xl: 1.5rem;

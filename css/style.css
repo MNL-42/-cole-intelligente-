@@ -17,6 +17,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; }
 [hidden] { display: none !important; }
 :focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px; border-radius: 0.375rem; }
+[tabindex="-1"]:focus, [tabindex="-1"]:focus-visible { outline: none; }
 ::selection { background: rgba(0, 214, 181, .3); }
 .ic { width: 1.25em; height: 1.25em; flex: none; vertical-align: -.2em; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -48,10 +49,11 @@ button { cursor: pointer; }
 .topbar {
   position: sticky; top: 0; z-index: 30; display: flex; align-items: center; gap: 0.625rem;
   min-height: calc(var(--top-h) + var(--sa-t)); padding: var(--sa-t) max(0.875rem, var(--sa-r)) 0 max(0.875rem, var(--sa-l));
-  background: rgba(6, 17, 31, .78); backdrop-filter: blur(1rem) saturate(140%); -webkit-backdrop-filter: blur(1rem) saturate(140%);
+  background: var(--bg);
   border-bottom: 1px solid var(--line);
 }
 .topbar h1 { font-size: 1.05rem; flex: 1 1 auto; min-width: 0; }
+.hello h1 { font-size: 1.5rem; } .hello p { margin-top: .125rem; }
 .page { width: 100%; max-width: 70rem; margin: 0 auto; padding: 1.125rem max(1rem, var(--sa-r)) 0.5rem max(1rem, var(--sa-l)); display: flex; flex-direction: column; gap: 1.25rem; }
 .page.narrow { max-width: 47.5rem; }
 .page.tiny { max-width: 32.5rem; }
@@ -66,7 +68,7 @@ button { cursor: pointer; }
 .bottomnav {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; display: flex; justify-content: space-around;
   padding: 0.375rem max(0.375rem, var(--sa-r)) calc(0.375rem + var(--sa-b)) max(0.375rem, var(--sa-l));
-  background: rgba(8, 21, 37, .88); backdrop-filter: blur(1.125rem) saturate(150%); -webkit-backdrop-filter: blur(1.125rem) saturate(150%);
+  background: var(--bg-2);
   border-top: 1px solid var(--line);
 }
 .navlink {

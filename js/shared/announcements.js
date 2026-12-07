@@ -6,6 +6,8 @@ import { html, ic, mount, empty, skeleton, badge, toast, busy, formData, setFiel
 import { friendly } from '../errors.js';
 import { top } from '../layout.js';
 import { live } from '../live.js';
+import { share } from '../share.js';
+import { school, origin } from '../auth.js';
 
 const AUD = { all: 'Tout le monde', students: 'Élèves', teachers: 'Professeurs', parents: 'Parents' };
 
@@ -18,12 +20,14 @@ export async function list(ctx) {
   if (!ctx.alive()) return;
   const draw = () => {
     mount(ctx.el.querySelector('#rows'), rows.length ? html`<div class="col">${rows.map((a) => html`<article class="card col" style="gap:0.5rem"><div class="row between wrap"><div class="row">${badge(a.classes?.name || 'Toute l’école', a.class_id ? '' : 'gold')}${badge(AUD[a.audience])}</div>${a.author_id === S.user.id || role() === 'school_admin' ? html`<button class="btn small ghost icon" data-del="${a.id}" aria-label="Supprimer l’annonce">${ic('trash-2')}</button>` : ''}</div>
-      <h3>${a.title}</h3><p class="pre">${a.body}</p><span class="muted small">${a.author?.full_name || ''} · ${dRel(a.created_at)}</span></article>`)}</div>` : empty('megaphone', 'Aucune annonce', canPost ? 'Publiez une information pour vos élèves ou votre école.' : 'Les informations de l’école apparaîtront ici.'));
+      <h3>${a.title}</h3><p class="pre">${a.body}</p><div class="row between"><span class="muted small">${a.author?.full_name || ''} · ${dRel(a.created_at)}</span><button class="btn small ghost" data-share="${a.id}" aria-label="Partager">${ic('send')}Partager</button></div></article>`)}</div>` : empty('megaphone', 'Aucune annonce', canPost ? 'Publiez une information pour vos élèves ou votre école.' : 'Les informations de l’école apparaîtront ici.'));
   };
   mount(ctx.el, html`<div class="page narrow"><div class="section-title"><h1>Annonces</h1>${canPost ? html`<button class="btn primary small" id="new">${ic('plus')}Publier</button>` : ''}</div><div id="rows"></div></div>`);
   draw();
   const reload = async () => { try { rows = await load(); draw(); } catch { /* ignoré */ } };
   ctx.el.addEventListener('click', async (e) => {
+    const sh = e.target.closest('[data-share]');
+    if (sh) { const a = rows.find((x) => x.id === sh.dataset.share); if (a) share({ title: a.title, text: `${school()?.name || 'École'} — ${a.title}\n${a.body.slice(0, 400)}`, url: origin() }); return; }
     const d = e.target.closest('[data-del]'); if (!d) return;
     if (!(await confirmBox({ title: 'Supprimer cette annonce ?', ok: 'Supprimer', danger: true }))) return;
     const { error } = await db.from('announcements').delete().eq('id', d.dataset.del); if (error) return toast(friendly(error), 'bad'); toast('Annonce supprimée.', 'ok'); reload();

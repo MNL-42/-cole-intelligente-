@@ -23,7 +23,7 @@ export async function dashboard(ctx) {
   const draw = () => {
     const act = d.links.filter((l) => l.status === 'active'); const pend = d.links.filter((l) => l.status === 'pending');
     mount(ctx.el, html`<div class="page narrow">
-      <section class="card row" style="gap:0.875rem">${avatar(S.profile, 'l', S.avatar)}<div class="grow"><h1>Bonjour ${firstName(S.profile?.full_name) || ''} !</h1><p class="muted">Espace parent · ${school()?.name}</p></div></section>
+      <section class="row hello" style="gap:0.875rem">${avatar(S.profile, 'l', S.avatar)}<div class="grow"><h1>Bonjour ${firstName(S.profile?.full_name) || ''} !</h1><p class="muted">Espace parent · ${school()?.name}</p></div></section>
       <section class="col"><h2 style="font-size:1.1rem">Mes enfants</h2>
         ${act.length ? act.map((l) => html`<div class="card col"><div class="row" style="gap:0.75rem">${avatar(l.student, '')}<div class="grow"><strong>${l.student?.full_name || 'Élève'}</strong><div class="muted small">${d.classes.filter((c) => c.student_id === l.student_id).map((c) => c.classes?.name).join(', ') || 'Classe non renseignée'}</div></div></div>
           <div class="row wrap"><a class="btn small primary" href="#/suivi/${l.student_id}">${ic('chart-column')}Résultats et absences</a><a class="btn small" href="#/emploi-du-temps">${ic('calendar-days')}Emploi du temps</a>${canMessage() ? html`<a class="btn small" href="#/messages/nouveau">${ic('message-circle')}Écrire à l’école</a>` : ''}</div></div>`)

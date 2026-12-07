@@ -20,15 +20,15 @@ const L = {
   accueil: ['/accueil', 'Accueil', 'house'], cours: ['/cours', 'Cours', 'book-open'], biblio: ['/bibliotheque', 'Bibliothèque', 'library'],
   sos: ['/sos', 'SOS', 'triangle-alert'], messages: ['/messages', 'Messages', 'message-circle'], profil: ['/profil', 'Profil', 'user'],
   devoirs: ['/devoirs', 'Devoirs', 'clipboard-list'], quiz: ['/quiz', 'Quiz', 'circle-help'], progression: ['/progression', 'Résultats', 'chart-column'],
-  emploi: ['/emploi-du-temps', 'Emploi du temps', 'calendar-days'], annonces: ['/annonces', 'Annonces', 'megaphone'], gestion: ['/gestion', 'Gestion', 'sliders-horizontal'],
+  emploi: ['/emploi-du-temps', 'Emploi du temps', 'calendar-days'], annonces: ['/annonces', 'Annonces', 'megaphone'], appel: ['/appel', 'Appel', 'user-check'], gestion: ['/gestion', 'Gestion', 'sliders-horizontal'],
   etab: ['/super', 'Établissements', 'school'], journal: ['/super/journal', 'Journal', 'history'], classes: ['/gestion/classes', 'Classes', 'users'],
 };
 const pick = (...k) => k.map((x) => L[x]);
 export function navFor(r) {
   switch (r) {
     case 'student': return { bar: pick('accueil', 'cours', 'biblio', 'sos', 'messages', 'profil'), more: pick('devoirs', 'quiz', 'progression', 'emploi', 'annonces') };
-    case 'teacher': return { bar: pick('accueil', 'cours', 'sos', 'devoirs', 'messages', 'profil'), more: pick('biblio', 'quiz', 'emploi', 'annonces') };
-    case 'school_admin': return { bar: pick('accueil', 'gestion', 'biblio', 'annonces', 'messages', 'profil'), more: pick('cours', 'devoirs', 'quiz', 'emploi') };
+    case 'teacher': return { bar: pick('accueil', 'cours', 'sos', 'devoirs', 'messages', 'profil'), more: pick('appel', 'biblio', 'quiz', 'emploi', 'annonces') };
+    case 'school_admin': return { bar: pick('accueil', 'gestion', 'biblio', 'annonces', 'messages', 'profil'), more: pick('appel', 'cours', 'devoirs', 'quiz', 'emploi') };
     case 'parent': return { bar: pick('accueil', 'annonces', 'messages', 'profil'), more: [] };
     case 'super': return { bar: pick('etab', 'journal', 'profil'), more: [] };
     default: return { bar: pick('profil'), more: [] };

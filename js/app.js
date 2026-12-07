@@ -56,6 +56,7 @@ def('/sos/:id', './shared/sos.js', 'thread', { shell: true, roles: ['student', '
 def('/messages', './shared/messages.js', 'list', { shell: true, roles: ALL });
 def('/messages/nouveau', './shared/messages.js', 'create', { shell: true, roles: ALL });
 def('/messages/:id', './shared/messages.js', 'thread', { shell: true, roles: ALL });
+def('/appel', './teacher/attendance.js', 'appel', { shell: true, roles: STAFF });
 def('/devoirs', './shared/assignments.js', 'list', { shell: true, roles: [...STAFF, 'student'] });
 def('/devoirs/nouveau', './teacher/assignment-edit.js', 'edit', { shell: true, roles: STAFF });
 def('/devoirs/:id/modifier', './teacher/assignment-edit.js', 'edit', { shell: true, roles: STAFF });

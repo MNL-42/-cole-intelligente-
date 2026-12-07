@@ -87,7 +87,7 @@ export function top({ title = '', back: backTo = null, right = '' } = {}) {
     ${brand ? html`<img src="assets/icons/logo.svg" alt="" width="30" height="30"><h1 class="ellipsis">${role() === 'super' ? 'Super administration' : sc?.name || 'École Intelligente'}</h1>` : html`<h1 class="ellipsis">${title}</h1>`}
     <span id="netpill" class="badge warn" hidden></span>
     ${right}
-    ${canFullscreen() ? html`<button class="btn ghost icon" data-fs aria-label="Plein écran" title="Plein écran (F)">${ic(fullscreenOn() ? 'minimize' : 'maximize')}</button>` : ''}
+    ${canFullscreen() ? html`<button class="btn ghost icon only-tab" data-fs aria-label="Plein écran" title="Plein écran (F)">${ic(fullscreenOn() ? 'minimize' : 'maximize')}</button>` : ''}
     <button class="btn ghost icon only-tab" id="disp" aria-label="Affichage" title="Affichage">${ic('monitor')}</button>
     <a class="btn ghost icon" id="bell" href="#/notifications" aria-label="Notifications" style="position:relative">${ic('bell')}<span class="navbadge" style="top:0.1875rem;left:auto;right:0.1875rem" ${N.unread ? '' : 'hidden'}>${N.unread > 9 ? '9+' : N.unread}</span></a>`);
   el.querySelector('[data-fs]')?.addEventListener('click', toggleFullscreen);

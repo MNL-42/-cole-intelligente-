@@ -13,6 +13,13 @@ Application en ligne : https://mnl-42.github.io/-cole-intelligente-/
 - **Direction** : l'établissement est créé et actif dès l'inscription. La plateforme peut le suspendre.
 - Classes, matières, élèves, devoirs, quiz, notes, annonces, messages, SOS et bibliothèque sont gérés par établissement. Hors connexion, les envois restent « en attente » jusqu'à confirmation du serveur.
 
+## Pensé pour la RDC
+
+- **Appel** : les professeurs notent les absents par classe et par date ; parents et élèves les voient dans « Résultats ».
+- **Partage WhatsApp** : annonces et invitation de l'école (« Inviter » dans l'espace direction), via la feuille de partage du téléphone ou WhatsApp.
+- **Relevé de notes imprimable** : bouton « Imprimer » dans les résultats (PDF ou papier).
+- **Économie de données** : photos remplacées par des illustrations légères, automatiquement quand le réseau est lent ou en mode économie du téléphone (réglable dans Profil).
+
 ## Affichage sur tous les écrans
 
 - L'interface se met à l'échelle de l'écran : taille normale jusqu'à ~1200 px de côté, puis proportionnelle au plus petit côté (télévision, 4K, mur d'images carré ou panoramique).

@@ -5,6 +5,7 @@ import * as D from '../data.js';
 import { html, ic, mount, empty, skeleton, badge, progress, nf, on20, dDate, grade } from '../ui.js';
 import { friendly } from '../errors.js';
 import { top } from '../layout.js';
+import { school } from '../auth.js';
 
 export const mine = (ctx) => results(ctx, S.user.id, true);
 export const child = (ctx) => results(ctx, ctx.params.id, ctx.params.id === S.user.id);
@@ -38,12 +39,14 @@ async function results(ctx, sid, self) {
   const tone = (v) => (v >= 14 ? 'ok' : v >= 10 ? 'info' : 'bad');
   const KIND = { devoir: 'Devoir', interrogation: 'Interrogation', examen: 'Examen', quiz: 'Quiz' };
   mount(ctx.el, html`<div class="page">
-    <div class="section-title"><h1>${self ? 'Mes résultats' : d.prof?.full_name || 'Élève'}</h1></div>
+    <div class="print-only"><h2>${school()?.name || ''}</h2><p>Relevé de notes de ${d.prof?.full_name || ''} · ${dDate(new Date())}</p></div>
+    <div class="section-title"><h1>${self ? 'Mes résultats' : d.prof?.full_name || 'Élève'}</h1><button class="btn small no-print" id="print">${ic('download')}Imprimer</button></div>
     <section class="grid c3"><div class="stat"><b class="gold">${overall === null ? '–' : nf(overall, 1)}<small style="font-size:.9rem"> /20</small></b><span>Moyenne générale</span></div>
       <div class="stat"><b>${log.length}</b><span>Notes et quiz corrigés</span></div><div class="stat"><b>${d.done.length}</b><span>Leçons terminées</span></div></section>
     <section class="grid d2"><div class="col">
       <div class="card"><h3>Moyennes par matière</h3>${rows.length ? html`<div class="list">${rows.map((r) => html`<div class="item" style="flex-wrap:wrap"><span class="grow"><strong>${r.name}</strong><span>${r.vals.length} note${r.vals.length > 1 ? 's' : ''} · coefficient ${nf(r.c, 1)}</span></span>${badge(`${nf(r.avg, 1)} /20`, tone(r.avg))}<div style="flex-basis:100%">${progress((r.avg / 20) * 100, r.avg >= 10 ? '' : 'warn')}</div></div>`)}</div>` : html`<p class="muted" style="padding:0.625rem 0">Aucune note pour l’instant : elles apparaîtront ici dès que les professeurs auront corrigé.</p>`}</div>
       <div class="card"><h3>Dernières notes</h3>${log.length ? html`<div class="list">${log.slice(0, 15).map((l) => html`<div class="item"><span class="grow"><strong>${l.label}</strong><span>${KIND[l.kind] || ''} · ${l.name || ''} · ${dDate(l.at)}</span></span>${badge(l.txt, tone(l.v))}</div>`)}</div>` : html`<p class="muted" style="padding:0.625rem 0">Aucune note récente.</p>`}</div></div>
       <aside class="col"><div class="card"><h3>Absences</h3>${d.abs.length ? html`<div class="list">${d.abs.map((a) => html`<div class="item"><span class="icobox s ${a.justified ? 'c-em' : 'c-ro'}">${ic(a.justified ? 'check' : 'user-x')}</span><span class="grow"><strong>${dDate(a.date)}</strong><span>${a.classes?.name || ''}${a.note ? ` · ${a.note}` : ''}</span></span>${badge(a.justified ? 'Justifiée' : 'Non justifiée', a.justified ? 'ok' : 'warn')}</div>`)}</div>` : html`<p class="muted" style="padding:0.625rem 0">Aucune absence enregistrée.</p>`}</div></aside></section></div>`);
+  ctx.el.querySelector('#print')?.addEventListener('click', () => window.print());
 }
 export { role, schoolId };

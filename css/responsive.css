@@ -29,7 +29,7 @@ html.w-tab .bottomnav { display: none; }
 html.w-tab .sidebar {
   display: flex; flex-direction: column; gap: .25rem; position: sticky; top: 0; height: 100vh; height: 100dvh; overflow-y: auto;
   padding: calc(.75rem + var(--sa-t)) .5rem calc(.75rem + var(--sa-b)) max(.5rem, var(--sa-l));
-  background: rgba(8, 21, 37, .7); border-right: 1px solid var(--line); backdrop-filter: blur(1rem); -webkit-backdrop-filter: blur(1rem);
+  background: var(--bg-2); border-right: 1px solid var(--line);
 }
 html.w-tab .sidebar .navlink { flex: none; min-height: 3.625rem; }
 html.w-tab .side-brand { justify-content: center; padding: .25rem 0 .75rem; }
@@ -42,7 +42,6 @@ html.w-tab .toasts { bottom: 1.25rem; }
 html.w-tab .composer { bottom: 0; }
 html.w-tab .scrim { align-items: center; }
 html.w-tab .sheet { border-radius: 1.5rem; max-height: 88dvh; }
-html.w-tab .topbar { background: rgba(6, 17, 31, .72); }
 
 /* Ordinateurs : menu latéral complet */
 html.w-pc .shell { grid-template-columns: var(--side-w) minmax(0, 1fr); }
@@ -69,6 +68,9 @@ html.w-xxl .page { max-width: 110rem; }
 html.w-xxl .grid.d2 { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
 html.w-xxl .grid.c3 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 
+/* Les raccourcis de l'accueil élève font doublon avec le menu latéral */
+html.w-pc .tiles.dup { display: none; }
+
 /* Écrans bas (téléphone en paysage) */
 html.h-short .auth { padding-top: .75rem; }
 html.h-short .hero-photo { display: none; }
@@ -77,7 +79,13 @@ html.h-short .sheet { max-height: 96dvh; }
 /* Plein écran : le fond couvre tout l'écran */
 :fullscreen body, :-webkit-full-screen body { background-color: var(--bg); }
 
+.print-only { display: none; }
 @media print {
-  .sidebar, .bottomnav, .topbar, .toasts, .composer, .disp-fab { display: none !important; }
-  body { background: #fff; color: #000; }
+  .sidebar, .bottomnav, .topbar, .toasts, .composer, .disp-fab, .no-print { display: none !important; }
+  .print-only { display: block; margin-bottom: 1rem; }
+  html { font-size: 12pt; }
+  body, .card, .stat { background: #fff !important; color: #000 !important; box-shadow: none !important; backdrop-filter: none !important; }
+  .card, .stat { border: 1px solid #999 !important; break-inside: avoid; }
+  .muted, .small, span { color: #333 !important; }
+  .shell { display: block !important; }
 }

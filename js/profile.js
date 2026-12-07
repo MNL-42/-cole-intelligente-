@@ -7,6 +7,7 @@ import { friendly } from './errors.js';
 import { roleLabel } from './permissions.js';
 import * as F from './files.js';
 import { go } from './router.js';
+import { saverMode, setSaver } from './display.js';
 import { chooseSpace, top } from './layout.js';
 
 export async function profile(ctx) {
@@ -52,6 +53,11 @@ export async function profile(ctx) {
       </section>
 
       <section class="card col">
+        <h3>Économie de données</h3><p class="muted small">Remplace les photos par des illustrations légères. Automatique quand le réseau est lent.</p>
+        <div class="tabs" role="radiogroup" aria-label="Économie de données">${[['auto', 'Auto'], ['1', 'Activée'], ['0', 'Désactivée']].map(([k, l]) => html`<button class="tab" role="radio" aria-selected="${saverMode() === k}" data-sv="${k}">${l}</button>`)}</div>
+      </section>
+
+      <section class="card col">
         <h3>Documents sur cet appareil</h3>
         ${saved.length ? html`<p class="muted">${saved.length} document${saved.length > 1 ? 's' : ''} lisible${saved.length > 1 ? 's' : ''} sans connexion, soit ${size(saved.reduce((s, x) => s + (x.size || 0), 0))}.</p>
           <div class="list">${saved.map((d) => html`<div class="item"><span class="icobox s c-bl">${ic('file-text')}</span><span class="grow"><strong class="ellipsis">${d.meta?.title || 'Document'}</strong><span>${size(d.size)}</span></span><button class="btn small icon" data-unsave="${d.path}" aria-label="Retirer de l’appareil">${ic('trash-2')}</button></div>`)}</div>` : html`<p class="muted">Aucun document téléchargé. Dans la bibliothèque, appuyez sur « Hors ligne » pour lire un document sans connexion.</p>`}
@@ -75,6 +81,7 @@ export async function profile(ctx) {
     el.querySelector('#copy')?.addEventListener('click', async () => { try { await navigator.clipboard.writeText(el.querySelector('.code').textContent); toast('Code copié.', 'ok'); } catch { toast('Copie impossible : recopiez le code à la main.'); } });
     el.querySelector('#space')?.addEventListener('click', chooseSpace);
     el.querySelector('#install')?.addEventListener('click', async () => { const p = window.__installPrompt; if (!p) return; p.prompt(); await p.userChoice.catch(() => {}); window.__installPrompt = null; draw(); });
+    el.querySelectorAll('[data-sv]').forEach((b) => b.addEventListener('click', () => { setSaver(b.dataset.sv); toast('Appliqué aux prochaines pages.', 'ok'); draw(); }));
     el.querySelectorAll('[data-theme]').forEach((b) => b.addEventListener('click', () => { applyTheme(b.dataset.theme === 'clair' ? 'clair' : null); draw(); }));
     el.querySelectorAll('[data-unsave]').forEach((b) => b.addEventListener('click', async () => { await F.unsave(b.dataset.unsave); toast('Document retiré de l’appareil.', 'ok'); draw(); }));
     el.querySelector('#out').addEventListener('click', async () => { if (await confirmBox({ title: 'Se déconnecter ?', text: 'Les documents et brouillons enregistrés sur cet appareil seront effacés.', ok: 'Se déconnecter' })) A.signOut(); });

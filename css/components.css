@@ -1,5 +1,5 @@
 /* Cartes */
-.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-l); padding: var(--pad); box-shadow: var(--shadow-s); backdrop-filter: blur(0.75rem); -webkit-backdrop-filter: blur(0.75rem); min-width: 0; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-l); padding: var(--pad); min-width: 0; }
 .card.flat { background: var(--surface-2); box-shadow: none; backdrop-filter: none; }
 .card.pad0 { padding: 0; overflow: hidden; }
 .card.gold { background: linear-gradient(135deg, rgba(212, 175, 55, .16), rgba(212, 175, 55, .05)); border-color: rgba(212, 175, 55, .38); color: var(--text); }
@@ -7,7 +7,7 @@
 .card.accent { background: var(--accent-soft); border-color: rgba(16, 185, 129, .4); }
 .card.warn { background: var(--warn-soft); border-color: rgba(245, 181, 68, .4); }
 .card.link { display: block; color: inherit; text-decoration: none; transition: transform .18s var(--ease), border-color .18s, background .18s; }
-.card.link:hover { transform: translateY(-2px); border-color: var(--line-strong); background: var(--surface-hover); text-decoration: none; }
+.card.link:hover { border-color: var(--line-strong); background: var(--surface-hover); text-decoration: none; }
 .card h3 + p, .card h4 + p { margin-top: 2px; }
 
 /* Boutons */
@@ -20,10 +20,10 @@
 .btn:hover { background: var(--surface-hover); text-decoration: none; }
 .btn:active { transform: scale(.98); }
 .btn[disabled], .btn[aria-disabled="true"] { opacity: .5; pointer-events: none; }
-.btn.primary { background: var(--grad-accent); color: var(--accent-ink); border-color: transparent; box-shadow: 0 0.375rem 1.25rem rgba(16, 185, 129, .25); }
+.btn.primary { background: var(--grad-accent); color: var(--accent-ink); border-color: transparent; }
 .btn.primary:hover { filter: brightness(1.06); }
 .btn.gold { background: var(--grad-gold); color: #241b00; border-color: transparent; }
-.btn.danger { background: linear-gradient(135deg, #E5484D, #F2555A); color: #fff; border-color: transparent; box-shadow: 0 0.375rem 1.25rem rgba(242, 85, 90, .28); }
+.btn.danger { background: linear-gradient(135deg, #E5484D, #F2555A); color: #fff; border-color: transparent; }
 .btn.ghost { background: transparent; border-color: transparent; color: var(--text-2); }
 .btn.ghost:hover { background: var(--surface-2); }
 .btn.outline-danger { color: var(--danger); border-color: rgba(242, 85, 90, .5); background: transparent; }
@@ -101,7 +101,7 @@ a.item:hover { background: var(--surface-2); text-decoration: none; }
 /* Tuiles d'accès rapide */
 .tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; }
 .tile { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.5rem; min-height: 6rem; padding: 0.75rem 0.375rem; text-align: center; border-radius: var(--r-l); background: var(--surface); border: 1px solid var(--line); color: var(--text); font-weight: 700; font-size: .8125rem; text-decoration: none; transition: transform .18s var(--ease), border-color .18s; position: relative; }
-.tile:hover { transform: translateY(-2px); border-color: var(--line-strong); text-decoration: none; }
+.tile:hover { border-color: var(--line-strong); text-decoration: none; }
 .tile .icobox { width: 2.75rem; height: 2.75rem; }
 .tile.sos { background: linear-gradient(160deg, rgba(242, 85, 90, .22), rgba(242, 85, 90, .08)); border-color: rgba(242, 85, 90, .5); }
 .tile.sos .icobox { background: var(--danger); color: #fff; }

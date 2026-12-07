@@ -46,7 +46,7 @@ function draw(ctx, d) {
   const recent = [...(d.stats.courses || [])].sort((a, b) => (a.created_at < b.created_at ? 1 : -1)).slice(0, 4);
   mount(ctx.el, html`
   <div class="page">
-    <section class="card row" style="gap:0.875rem">
+    <section class="row hello" style="gap:0.875rem">
       ${avatar(p, 'l', S.avatar)}
       <div class="grow">
         <h1>Bonjour ${firstName(p?.full_name) || 'à vous'} !</h1>
@@ -69,7 +69,7 @@ function draw(ctx, d) {
           <span class="icobox c-bl">${ic('play')}</span>
           <span class="grow"><span class="small gold" style="font-weight:700">COURS DU JOUR</span><strong style="display:block">${next.course.subjects?.name || 'Cours'}</strong><span class="muted small ellipsis" style="display:block">Leçon : ${next.title}</span></span>${ic('chevron-right')}</a>` : ''}
 
-        <div class="tiles">
+        <div class="tiles dup">
           <a class="tile" href="#/cours"><span class="icobox c-em">${ic('book-open')}</span>Cours</a>
           <a class="tile" href="#/bibliotheque"><span class="icobox c-bl">${ic('library')}</span>Bibliothèque</a>
           <a class="tile sos" href="#/sos"><span class="icobox">${ic('triangle-alert')}</span>SOS${N.byKind.sos ? html`<span class="navbadge">${N.byKind.sos}</span>` : ''}</a>
