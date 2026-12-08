@@ -22,6 +22,7 @@ const CORE = [
   'assets/images/repli.svg',
   'config.js',
   'css/components.css',
+  'css/glass.css',
   'css/responsive.css',
   'css/style.css',
   'css/themes.css',

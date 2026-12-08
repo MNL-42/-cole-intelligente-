@@ -15,7 +15,12 @@ function part(v) {
 }
 export function html(strings, ...vals) {
   let out = '';
-  strings.forEach((s, i) => { out += s; if (i < vals.length) out += part(vals[i]); });
+  // Un booléen dans un attribut d'état ARIA s'écrit « true » ou « false » (ailleurs, un booléen n'écrit rien : c'est le cas des conditions).
+  const ariaState = /aria-(?:selected|pressed|checked|expanded)="$/;
+  strings.forEach((s, i) => {
+    out += s;
+    if (i < vals.length) out += typeof vals[i] === 'boolean' && ariaState.test(s) ? String(vals[i]) : part(vals[i]);
+  });
   return new Raw(out);
 }
 export const ic = (name, cls = '') => raw(iconSvg(name, cls));

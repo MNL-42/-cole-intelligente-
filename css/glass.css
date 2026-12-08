@@ -1,0 +1,124 @@
+/* Verre dépoli (glassmorphism) : surfaces translucides, bord lumineux, reflet en haut, légère lueur.
+   Les couleurs viennent des jetons de variables.css (thème sombre) et de themes.css (thème clair).
+   Le flou d'arrière-plan n'est appliqué aux cartes qu'à partir de la tablette et jamais en mode économie :
+   sur téléphone l'effet de verre reste visible, sans coût de calcul. */
+
+/* ---------- Surfaces ---------- */
+.card, .tile, .stat, .convo {
+  background: var(--glass-sheen), var(--glass-bg);
+  border: 1px solid var(--glass-edge);
+  box-shadow: var(--glass-hi), var(--glass-shadow);
+}
+.card.link, .tile { transition: transform .18s var(--ease), border-color .18s, background .18s, box-shadow .18s; }
+.card.link:hover, .convo:hover { background: var(--glass-sheen), var(--glass-bg-hover); border-color: var(--glass-edge-2); }
+.tile:hover { background: var(--glass-sheen), var(--glass-bg-hover); border-color: var(--glass-edge-2); }
+@media (hover: hover) {
+  .card.link:hover, .tile:hover { transform: translateY(-0.1875rem); box-shadow: var(--glass-hi), var(--glass-shadow), 0 0 1.75rem rgba(0, 214, 181, .14); }
+}
+.tile.sos { background: var(--glass-sheen), linear-gradient(160deg, rgba(242, 85, 90, .26), rgba(242, 85, 90, .08)); box-shadow: var(--glass-hi), 0 0 1.75rem rgba(242, 85, 90, .22); }
+.card.gold { box-shadow: var(--glass-hi), var(--glass-shadow), 0 0 2rem rgba(212, 175, 55, .10); }
+.option { box-shadow: var(--glass-hi); }
+.tablewrap { background: var(--glass-bg); border-color: var(--glass-edge); box-shadow: var(--glass-hi); }
+.tabs { border-color: var(--glass-edge); box-shadow: var(--inset); }
+.tab[aria-selected="true"] { background: var(--glass-sheen), var(--tab-on); box-shadow: inset 0 0 0 1px rgba(0, 214, 181, .38), var(--shadow-s), 0 0 1rem rgba(0, 214, 181, .20); }
+
+/* Flou d'arrière-plan : tablette et au-delà */
+html.w-tab .card, html.w-tab .tile, html.w-tab .stat, html.w-tab .convo, html.w-tab .tabs {
+  -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+}
+html.w-tab .card.flat { -webkit-backdrop-filter: none; backdrop-filter: none; }
+
+/* ---------- Barres : haut, bas, latérale ---------- */
+.topbar, .bottomnav, html.w-tab .sidebar {
+  -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+}
+.topbar { background: var(--glass-bar); border-bottom: 1px solid var(--glass-edge); box-shadow: var(--glass-hi), 0 0.5rem 1.5rem rgba(1, 8, 18, .20); }
+.bottomnav { background: var(--glass-bar); border-top: 1px solid var(--glass-edge); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08), 0 -0.5rem 1.5rem rgba(1, 8, 18, .22); }
+html.w-tab .sidebar { background: linear-gradient(180deg, rgba(255, 255, 255, .06), rgba(255, 255, 255, .015)), var(--glass-bar); border-right: 1px solid var(--glass-edge); box-shadow: 0.5rem 0 1.75rem rgba(1, 8, 18, .16); }
+.navlink[aria-current="page"] { text-shadow: var(--text-glow); }
+.navlink[aria-current="page"]::before { box-shadow: 0 0 0.75rem rgba(212, 175, 55, .75); }
+html.w-tab .sidebar .navlink[aria-current="page"] { background: linear-gradient(90deg, rgba(212, 175, 55, .20), rgba(212, 175, 55, .04)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08); }
+.side-brand img, .brand img { filter: drop-shadow(0 0.375rem 1.5rem rgba(212, 175, 55, .34)) drop-shadow(0 0 1.75rem rgba(0, 214, 181, .22)); }
+.brand h1 b { text-shadow: var(--text-glow); }
+
+/* ---------- Boutons et pastilles ---------- */
+.btn { box-shadow: var(--glass-hi); }
+.btn.ghost, .btn.outline-danger { box-shadow: none; }
+.btn.primary { background: linear-gradient(180deg, rgba(255, 255, 255, .24), rgba(255, 255, 255, 0) 55%), var(--grad-accent); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .38), var(--glow-accent); }
+.btn.primary:hover { filter: brightness(1.07); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .42), 0 0.5rem 2.125rem rgba(0, 214, 181, .42); }
+.btn.gold { background: linear-gradient(180deg, rgba(255, 255, 255, .30), rgba(255, 255, 255, 0) 55%), var(--grad-gold); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45), var(--glow-gold); }
+.btn.danger { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .30), 0 0.5rem 1.5rem rgba(242, 85, 90, .28); }
+.chip { box-shadow: var(--glass-hi); }
+.chip[aria-pressed="true"], .chip.on { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), 0 0 1.125rem rgba(0, 214, 181, .32); }
+.badge { box-shadow: var(--glass-hi); }
+.avatar { background: linear-gradient(135deg, #1B73B0, #0FA58F); box-shadow: 0 0 0 1px rgba(255, 255, 255, .08), 0 0.25rem 1rem rgba(0, 214, 181, .20); }
+
+/* ---------- Champs ---------- */
+.input, select.input, textarea.input { background: rgba(4, 12, 24, .48); border-color: var(--glass-edge-2); box-shadow: var(--inset); }
+.input:focus { border-color: var(--accent-2); box-shadow: var(--inset), 0 0 0 0.1875rem rgba(0, 214, 181, .20), 0 0 1.25rem rgba(0, 214, 181, .24); }
+:root[data-theme="clair"] .input { border-color: rgba(11, 27, 45, .18); }
+.filebox { box-shadow: var(--glass-hi); }
+
+/* ---------- Fenêtres, messages ---------- */
+.scrim { background: rgba(2, 8, 16, .52); -webkit-backdrop-filter: blur(0.5rem) saturate(120%); backdrop-filter: blur(0.5rem) saturate(120%); }
+.sheet { background: var(--glass-sheen), var(--sheet-bg); border-color: var(--glass-edge-2); box-shadow: var(--glass-hi), 0 -1rem 3rem rgba(0, 0, 0, .38); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); }
+html.w-tab .sheet { box-shadow: var(--glass-hi), 0 1.5rem 4rem rgba(0, 0, 0, .45); }
+.toast { background: var(--glass-sheen), rgba(16, 44, 74, .80); border-color: var(--glass-edge-2); box-shadow: var(--glass-hi), var(--shadow); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); }
+:root[data-theme="clair"] .toast { background: var(--glass-sheen), rgba(255, 255, 255, .90); }
+.toast.ok { box-shadow: var(--glass-hi), var(--shadow), 0 0 1.25rem rgba(16, 185, 129, .25); }
+.toast.bad { box-shadow: var(--glass-hi), var(--shadow), 0 0 1.25rem rgba(242, 85, 90, .25); }
+.bubble { box-shadow: var(--glass-hi); }
+.bubble.me { background: linear-gradient(145deg, #1B69AE, #12467C); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .16), 0 0.25rem 1rem rgba(27, 105, 174, .25); }
+:root[data-theme="clair"] .bubble.me { background: #D7ECFF; box-shadow: none; }
+.banner { box-shadow: var(--glass-hi); }
+
+/* ---------- Images : bandeaux, photo d'accueil ---------- */
+.hero-photo, .pbanner { border-color: var(--glass-edge-2); box-shadow: var(--glass-hi), var(--glass-shadow); }
+.pbanner::after { background: linear-gradient(180deg, transparent 52%, rgba(6, 17, 31, .62)), linear-gradient(135deg, rgba(0, 214, 181, .12), transparent 42%, rgba(212, 175, 55, .10)); }
+
+/* ---------- Chiffres, progression, graphiques ---------- */
+.stat { position: relative; overflow: hidden; }
+.stat::before { content: ""; position: absolute; left: 0.875rem; right: 0.875rem; top: 0; height: 2px; border-radius: 0 0 2px 2px; background: linear-gradient(90deg, transparent, var(--turquoise), var(--or), transparent); opacity: .75; }
+.bignum.gold, .stat b.gold { text-shadow: var(--text-glow); }
+.progress { box-shadow: var(--inset); }
+.progress > i { background: linear-gradient(90deg, var(--emeraude), var(--turquoise)); box-shadow: 0 0 0.875rem rgba(0, 214, 181, .50); }
+.progress.gold > i { background: var(--grad-gold); box-shadow: 0 0 0.875rem rgba(212, 175, 55, .50); }
+.bars i { background: linear-gradient(180deg, var(--turquoise), var(--emeraude)); box-shadow: 0 0 1rem rgba(0, 214, 181, .30); }
+.timer { box-shadow: 0 0 2.25rem rgba(0, 214, 181, .20); }
+.timer.low { box-shadow: 0 0 2.25rem rgba(242, 85, 90, .28); }
+.empty .icobox { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .2), 0 0 2rem rgba(var(--c), .22); }
+
+/* ---------- Écrans d'accueil et de connexion sur grand écran : composition plus généreuse, centrée ---------- */
+html.w-pc .auth { justify-content: center; }
+html.w-pc .auth-card { max-width: 35rem; gap: 1.25rem; }
+html.w-pc .brand > img { width: 6rem; height: 6rem; }
+html.w-pc .brand h1 { font-size: 2.5rem; }
+html.w-pc .brand p, html.w-pc .slogan { font-size: var(--fs); }
+html.w-xl .auth-card { max-width: 40rem; }
+
+/* ---------- Grands écrans et vidéoprojecteurs : plus de contraste, lueurs un peu plus présentes ---------- */
+html.w-xl { --muted: #B4C1D3; --text-2: #DCE4EF; --line: rgba(148, 163, 184, .28); --glass-edge: rgba(255, 255, 255, .17); --glass-edge-2: rgba(255, 255, 255, .30); }
+html.w-xl .card, html.w-xl .tile, html.w-xl .stat { border-radius: 1.375rem; }
+
+/* ---------- Accessibilité et repli ---------- */
+body.saver .card, body.saver .tile, body.saver .stat, body.saver .convo, body.saver .tabs, body.saver .sheet, body.saver .toast,
+body.saver .topbar, body.saver .bottomnav, body.saver .sidebar, body.saver .scrim {
+  -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+}
+body.saver .topbar, body.saver .bottomnav, body.saver .sidebar { background: var(--bg-2) !important; }
+body.saver .sheet { background: var(--surface-solid); }
+@media (prefers-reduced-transparency: reduce) {
+  :root { --glass-bg: var(--surface-solid); --glass-bg-hover: var(--surface-solid); --glass-bar: var(--bg-2); --sheet-bg: var(--surface-solid); }
+  .card, .tile, .stat, .convo, .tabs, .sheet, .toast, .topbar, .bottomnav, .sidebar, .scrim { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root { --glass-bg: rgba(15, 37, 62, .82); --glass-bg-hover: rgba(22, 50, 82, .9); --glass-bar: rgba(8, 21, 38, .94); --sheet-bg: rgba(12, 31, 52, .97); }
+}
+@media print {
+  .tile, .convo, .stat { box-shadow: none !important; background: #fff !important; }
+  .stat::before { display: none; }
+  .bignum.gold, .stat b.gold { text-shadow: none; }
+}
+
+/* Zone de saisie des messages : fondue dans le fond, sans bande plus sombre */
+.composer { background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--bg) 72%, transparent) 30%); }

@@ -84,7 +84,9 @@ select.input option { background: #0E2238; color: #F5F7FA; }
 .avatar.sq { border-radius: 0.875rem; }
 .dot { width: 0.5625rem; height: 0.5625rem; border-radius: 50%; background: var(--muted); display: inline-block; flex: none; }
 .dot.ok { background: var(--accent); box-shadow: 0 0 0 0.1875rem rgba(16, 185, 129, .2); }
-.icobox { width: 2.875rem; height: 2.875rem; border-radius: 0.875rem; display: grid; place-items: center; flex: none; background: var(--accent-soft); color: var(--accent-2); }
+.icobox { --c: 0, 214, 181; width: 2.875rem; height: 2.875rem; border-radius: 0.875rem; display: grid; place-items: center; flex: none; color: rgb(var(--c));
+  background: linear-gradient(145deg, rgba(var(--c), .30), rgba(var(--c), .09)); border: 1px solid rgba(var(--c), .30);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18), 0 0 1.25rem rgba(var(--c), .16); }
 .icobox .ic { width: 1.5rem; height: 1.5rem; }
 .icobox.s { width: 2.375rem; height: 2.375rem; border-radius: 0.75rem; }
 .icobox.s .ic { width: 1.25rem; height: 1.25rem; }
@@ -104,14 +106,14 @@ a.item:hover { background: var(--surface-2); text-decoration: none; }
 .tile:hover { border-color: var(--line-strong); text-decoration: none; }
 .tile .icobox { width: 2.75rem; height: 2.75rem; }
 .tile.sos { background: linear-gradient(160deg, rgba(242, 85, 90, .22), rgba(242, 85, 90, .08)); border-color: rgba(242, 85, 90, .5); }
-.tile.sos .icobox { background: var(--danger); color: #fff; }
+.tile.sos .icobox { --c: 242, 85, 90; background: linear-gradient(145deg, #FF7A7E, #E5484D); color: #fff; border-color: rgba(255, 255, 255, .25); }
 .tile .navbadge { top: 0.5rem; left: auto; right: 0.5rem; }
-.c-em { background: rgba(16, 185, 129, .16); color: #34D399; }
-.c-bl { background: rgba(76, 140, 240, .17); color: #7CB0FF; }
-.c-or { background: rgba(212, 175, 55, .17); color: #E8C75A; }
-.c-vi { background: rgba(160, 120, 240, .17); color: #B79BFF; }
-.c-ro { background: rgba(242, 85, 90, .16); color: #FF8A8E; }
-.c-tq { background: rgba(0, 214, 181, .16); color: #2DE6C8; }
+.c-em { --c: 52, 211, 153; }
+.c-bl { --c: 56, 189, 248; }
+.c-or { --c: 232, 199, 90; }
+.c-vi { --c: 167, 139, 250; }
+.c-ro { --c: 251, 113, 133; }
+.c-tq { --c: 45, 230, 200; }
 
 /* Progression */
 .progress { height: 0.625rem; border-radius: 62.4375rem; background: rgba(255, 255, 255, .09); overflow: hidden; }

@@ -16,19 +16,24 @@
   --or: #D4AF37;
   --blanc: #F5F7FA;
   --gris: #94A3B8;
+  /* Accents d'illustration (icônes, graphiques) : ils complètent la palette sans la remplacer */
+  --ciel: #38BDF8;
+  --violet: #A78BFA;
+  --rose: #FB7185;
+  --ambre: #F59E0B;
 
   /* Rôles de couleur (thème sombre par défaut) */
   --bg: var(--nuit);
   --bg-2: var(--nuit-2);
-  --surface: rgba(20, 42, 68, .52);
+  --surface: rgba(16, 38, 62, .52);
   --surface-2: rgba(255, 255, 255, .045);
   --surface-solid: #0E2238;
   --surface-hover: rgba(255, 255, 255, .075);
-  --line: rgba(148, 163, 184, .18);
+  --line: rgba(148, 163, 184, .2);
   --line-strong: rgba(148, 163, 184, .32);
   --text: var(--blanc);
-  --text-2: #C3CDDA;
-  --muted: var(--gris);
+  --text-2: #D0D9E6;
+  --muted: #A5B3C8;
   --accent: var(--emeraude);
   --accent-2: var(--turquoise);
   --accent-ink: #04231C;
@@ -39,15 +44,36 @@
   --danger-soft: rgba(242, 85, 90, .14);
   --warn: #F5B544;
   --warn-soft: rgba(245, 181, 68, .14);
-  --info: #4CB8F0;
-  --info-soft: rgba(76, 184, 240, .14);
+  --info: #4CC3FA;
+  --info-soft: rgba(76, 195, 250, .14);
   --shadow: 0 0.625rem 1.875rem rgba(0, 0, 0, .28);
   --shadow-s: 0 2px 0.625rem rgba(0, 0, 0, .22);
   --glow: 0 0 0 1px rgba(16, 185, 129, .35), 0 0.5rem 1.75rem rgba(16, 185, 129, .18);
   --grad-accent: linear-gradient(135deg, var(--emeraude), var(--turquoise));
   --grad-gold: linear-gradient(180deg, #F2D675, #C29B22);
-  --grad-page: radial-gradient(68.75rem 32.5rem at 85% -10%, rgba(0, 214, 181, .05), transparent 60%),
-               radial-gradient(56.25rem 30rem at -10% 8%, rgba(212, 175, 55, .03), transparent 55%);
+
+  /* Verre dépoli : fond translucide, reflet, bord lumineux, flou (voir glass.css) */
+  --glass-bg: rgba(15, 37, 62, .50);
+  --glass-bg-hover: rgba(22, 50, 82, .60);
+  --glass-sheen: linear-gradient(150deg, rgba(255, 255, 255, .10), rgba(255, 255, 255, .025) 46%, rgba(255, 255, 255, .045));
+  --glass-edge: rgba(255, 255, 255, .13);
+  --glass-edge-2: rgba(255, 255, 255, .24);
+  --glass-hi: inset 0 1px 0 rgba(255, 255, 255, .16);
+  --glass-shadow: 0 0.875rem 2.25rem rgba(1, 8, 18, .36);
+  --glass-bar: rgba(8, 21, 38, .60);
+  --glass-blur: blur(1.125rem) saturate(150%);
+  --sheet-bg: rgba(12, 31, 52, .84);
+  --tab-on: rgba(0, 214, 181, .16);
+  --inset: inset 0 1px 2px rgba(0, 0, 0, .30);
+  --glow-accent: 0 0.5rem 1.625rem rgba(0, 214, 181, .30);
+  --glow-gold: 0 0.5rem 1.625rem rgba(212, 175, 55, .26);
+  --text-glow: 0 0 1.5rem rgba(212, 175, 55, .38);
+
+  /* Aurore : lueurs très douces turquoise, or, bleu ciel et violet, proportionnelles à l'écran */
+  --grad-page: radial-gradient(60vmax 45vmax at 90% -8%, rgba(0, 214, 181, .20), transparent 62%),
+               radial-gradient(52vmax 42vmax at -8% 20%, rgba(212, 175, 55, .12), transparent 60%),
+               radial-gradient(64vmax 42vmax at 70% 100%, rgba(56, 189, 248, .17), transparent 64%),
+               radial-gradient(42vmax 34vmax at 4% 102%, rgba(167, 139, 250, .10), transparent 60%);
 
   /* Formes et espacements */
   --r-xl: 1.5rem;

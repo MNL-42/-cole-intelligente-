@@ -29,11 +29,17 @@ Application en ligne : https://mnl-42.github.io/-cole-intelligente-/
 - Tout est en `rem`; l'agencement (menu en bas, menu étroit, menu complet, colonnes) dépend de la place réelle, via des classes posées par `js/display.js`.
 - **Plein écran** : bouton dans la barre du haut, bouton flottant sur les écrans de connexion, ou touche **F**. **Mode présentation** (plein écran sans menus) et **taille réglable** (85 % à 300 %, mémorisée) dans le panneau « Affichage ».
 
+## Style visuel
+
+- **Verre dépoli (glassmorphism)** : cartes, barres, fenêtres et messages translucides, reflet lumineux en haut, bord clair, légère lueur sur les boutons principaux, l'onglet actif et les icônes. Les couleurs et les réglages sont des variables (`css/variables.css`, thème clair dans `css/themes.css`), les règles du verre sont dans `css/glass.css`.
+- **Palette** : nuit `#06111F`, émeraude `#10B981`, turquoise `#00D6B5`, or `#D4AF37`, blanc `#F5F7FA`, gris `#94A3B8`, plus des accents d'illustration (ciel, violet, rose, ambre) pour les icônes. Fond en « aurore » très douce.
+- **Performance et accessibilité** : le flou d'arrière-plan n'est actif qu'à partir de la tablette et jamais en mode « Sans photos » ; il est aussi coupé si l'appareil demande moins de transparence. Plus de contraste sur grand écran et vidéoprojecteur.
+
 ## Contenu du dépôt
 
 | Dossier | Rôle |
 |---|---|
-| `supabase/migrations/` | Base de données (0001 à 0006) : tables, règles de sécurité par école (RLS), actions automatiques, stockage, temps réel, inscription immédiate, administrateurs multiples, rôle dans les messages. À appliquer dans l'ordre. |
+| `supabase/migrations/` | Base de données (0001 à 0007) : tables, règles de sécurité par école (RLS), actions automatiques, stockage, temps réel, inscription immédiate, administrateurs multiples, rôle dans les messages, index et règles RLS optimisés. À appliquer dans l'ordre. |
 | `supabase/functions/inscription/` | Fonction serveur qui crée le compte (clé de service uniquement côté Supabase, jamais dans le navigateur). |
 | `supabase/tests/securite.sql` | Test d'étanchéité entre écoles et entre rôles. Il se termine volontairement par une erreur `RESULTATS`, qui annule les données d'essai. |
 | `index.html`, `manifest.json`, `config.js`, `sw.js` | Point d'entrée de la PWA. `config.js` ne contient que la clé publique Supabase. |

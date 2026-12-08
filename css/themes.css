@@ -1,8 +1,8 @@
 /* Thème clair (réglage du profil) */
 :root[data-theme="clair"] {
-  --bg: #EEF3F8;
+  --bg: #E9F1F8;
   --bg-2: #FFFFFF;
-  --surface: rgba(255, 255, 255, .88);
+  --surface: rgba(255, 255, 255, .82);
   --surface-2: rgba(6, 17, 31, .045);
   --surface-solid: #FFFFFF;
   --surface-hover: rgba(6, 17, 31, .07);
@@ -19,14 +19,30 @@
   --info: #0B6FA6;
   --shadow: 0 0.625rem 1.875rem rgba(11, 27, 45, .14);
   --shadow-s: 0 2px 0.625rem rgba(11, 27, 45, .09);
-  --grad-page: radial-gradient(68.75rem 32.5rem at 85% -10%, rgba(0, 214, 181, .12), transparent 60%);
+  /* Verre clair : surfaces blanches laiteuses, ombres bleutées, aurore pastel */
+  --glass-bg: rgba(255, 255, 255, .60);
+  --glass-bg-hover: rgba(255, 255, 255, .78);
+  --glass-sheen: linear-gradient(150deg, rgba(255, 255, 255, .70), rgba(255, 255, 255, .20) 50%, rgba(255, 255, 255, .34));
+  --glass-edge: rgba(255, 255, 255, .85);
+  --glass-edge-2: rgba(255, 255, 255, .95);
+  --glass-hi: inset 0 1px 0 rgba(255, 255, 255, .95);
+  --glass-shadow: 0 0 0 1px rgba(11, 27, 45, .05), 0 0.75rem 2rem rgba(31, 63, 110, .13);
+  --glass-bar: rgba(246, 250, 253, .68);
+  --sheet-bg: rgba(255, 255, 255, .88);
+  --tab-on: #FFFFFF;
+  --inset: inset 0 1px 2px rgba(11, 27, 45, .08);
+  --glow-accent: 0 0.5rem 1.5rem rgba(0, 160, 140, .28);
+  --glow-gold: 0 0.5rem 1.5rem rgba(180, 140, 20, .26);
+  --text-glow: none;
+  --grad-page: radial-gradient(60vmax 45vmax at 90% -8%, rgba(0, 214, 181, .20), transparent 62%),
+               radial-gradient(52vmax 42vmax at -8% 20%, rgba(212, 175, 55, .15), transparent 60%),
+               radial-gradient(64vmax 42vmax at 70% 100%, rgba(56, 189, 248, .22), transparent 64%),
+               radial-gradient(42vmax 34vmax at 4% 102%, rgba(167, 139, 250, .12), transparent 60%);
   color-scheme: light;
 }
-:root[data-theme="clair"] .topbar { background: rgba(238, 243, 248, .85); }
-:root[data-theme="clair"] .bottomnav, :root[data-theme="clair"] .sidebar { background: rgba(255, 255, 255, .9); }
 :root[data-theme="clair"] .input, :root[data-theme="clair"] select.input, :root[data-theme="clair"] textarea.input { background: #fff; }
 :root[data-theme="clair"] select.input option { background: #fff; color: #0B1B2D; }
-:root[data-theme="clair"] .toast { background: #fff; color: #0B1B2D; }
+:root[data-theme="clair"] .toast { background: rgba(255, 255, 255, .9); color: #0B1B2D; }
 :root[data-theme="clair"] .bubble { background: #fff; }
 :root[data-theme="clair"] .bubble.me { background: #D7ECFF; border-color: #A8CFF3; color: #0B1B2D; }
 :root[data-theme="clair"] .bubble .meta { color: rgba(11, 27, 45, .6); }
@@ -36,9 +52,11 @@
 :root[data-theme="clair"] .badge.warn { color: #8A5A00; }
 :root[data-theme="clair"] .banner { color: #7A4E00; }
 :root[data-theme="clair"] .banner.info { color: #0B5F8F; }
-:root[data-theme="clair"] .c-em { color: #0A7A55; } :root[data-theme="clair"] .c-bl { color: #1E5FC4; }
-:root[data-theme="clair"] .c-or { color: #8F6F00; } :root[data-theme="clair"] .c-vi { color: #6B45C9; }
-:root[data-theme="clair"] .c-ro { color: #B3262D; } :root[data-theme="clair"] .c-tq { color: #07796A; }
+:root[data-theme="clair"] .icobox { --c: 7, 121, 106; }
+:root[data-theme="clair"] .c-em { --c: 10, 122, 85; } :root[data-theme="clair"] .c-bl { --c: 14, 111, 166; }
+:root[data-theme="clair"] .c-or { --c: 143, 111, 0; } :root[data-theme="clair"] .c-vi { --c: 107, 69, 201; }
+:root[data-theme="clair"] .c-ro { --c: 190, 40, 70; } :root[data-theme="clair"] .c-tq { --c: 7, 121, 106; }
+:root[data-theme="clair"] .progress { background: rgba(11, 27, 45, .10); }
 :root[data-theme="clair"] .boot, :root[data-theme="clair"] .timer::before { background: var(--bg-2); }
 
 /* Mode projection : texte agrandi, navigation masquée, pour les cours projetés */
